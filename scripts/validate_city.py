@@ -260,6 +260,30 @@ def check_prices(folder, place_ids):
     return n
 
 
+def check_i18n(folder, place_ids):
+    f = folder / "i18n" / "es.json"
+    if not f.exists():
+        return None
+    w = "i18n/es.json"
+    try:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError as e:
+        err(w, f"not valid JSON: {e}")
+        return None
+    look = doc.get("look") or {}
+    if set(look.get("tones") or {}) - set(TONES):
+        err(w, f"look.tones may only hold {TONES}")
+    if set(look.get("words") or {}) - set(REASONS):
+        err(w, f"look.words may only hold {REASONS}")
+    for part in ("notes", "price_none"):
+        for pid, text in (doc.get(part) or {}).items():
+            if pid not in place_ids:
+                err(f"{w} {part}.{pid}", "id is not in places.json")
+            if not str(text).strip():
+                err(f"{w} {part}.{pid}", "empty text")
+    return len(doc.get("notes") or {})
+
+
 def check_reasons(folder, place_ids):
     f = folder / "reasons.json"
     if not f.exists():
@@ -335,6 +359,7 @@ def main():
         check_contact(cfg)
     passing = check_reasons(folder, {p.get("id") for p in places if isinstance(p, dict)})
     nprices = check_prices(folder, {p.get("id") for p in places if isinstance(p, dict)})
+    nes = check_i18n(folder, {p.get("id") for p in places if isinstance(p, dict)})
     if "-q" not in sys.argv:
         for line in warnings:
             print(line)
@@ -343,6 +368,8 @@ def main():
     extra = f", reasons.json: {passing} passing" if passing is not None else ", no reasons.json (the page reads the claims)"
     if nprices is not None:
         extra += f", prices.json: {nprices} prices"
+    if nes is not None:
+        extra += f", i18n/es.json: {nes} notes"
     print(f"{folder}: {len(places)} places, {len(errors)} errors, {len(warnings)} warnings{extra}")
     if errors:
         print("FAIL")

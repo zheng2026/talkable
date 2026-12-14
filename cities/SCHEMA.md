@@ -234,3 +234,23 @@ where the page itself says the price excludes it.
 - The page shows: `plus` → amount × (1 + rate), with the published amount beside it; `incl` → the amount; `unstated` → the
   amount as published and, in words, what it would be with VAT added. Nothing is guessed.
 - `none` lists places whose own site publishes no price, with the reason. A place in neither list shows no price.
+
+## `i18n/es.json` (optional; added 2026-12-14 23:55): the page in Spanish
+
+The page carries English and Spanish. It opens in Spanish when the visitor's browser prefers Spanish or Valencian/Catalan
+(`es`, `ca`), otherwise in English; the **EN / ES** toggle switches and remembers the choice; `?lang=es` or `?lang=en` in the
+address forces one (good for sharing). All the page's own words come in both languages. A city adds its Spanish wording here:
+
+```json
+{"lang": "es",
+ "look": {"tagline": "…", "lede": "…", "list_label": "Se oye en <city>",
+          "tones": {"think": "Piensa en voz alta", "keep": "En voz baja", "outside": "Sal a hablar", "unconfirmed": "Sin confirmar"},
+          "words": {"policy": "Se puede hablar", "cafe": "Cafetería propia", "terrace": "Terraza"},
+          "media": {"alt": "…", "credit": "…"}},
+ "notes": {"<place id>": "the note in Spanish"},
+ "price_none": {"<place id>": "why there is no price, in Spanish"}}
+```
+
+Anything missing falls back to English. The quotes are never translated: they stay as the space wrote them, and in Spanish
+the rough English line under each quote is hidden. Valencia's file was translated by the builder and has not yet been checked
+by a native speaker.

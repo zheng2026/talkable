@@ -7,10 +7,13 @@
      with its page and the day it was read. -->
 <html lang="__LANG__">
 <head>
+<script>(function(){var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("talkable-lang")}catch(e){}
+var b=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).some(function(x){return /^(es|ca)(-|$)/i.test(x)});
+document.documentElement.lang=(q==="es"||q==="en")?q:(s==="es"||s==="en")?s:(b?"es":"en");})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__TITLE__</title>
-<meta name="description" content="__LEDE__">
+<meta name="description" content="__LEDE_META__">
 <link rel="alternate" type="application/json" href="__PLACES_LINK__" title="places.json">
 <style>__FONTS__</style>
 <style>__LEAFLET_CSS__</style>
@@ -23,6 +26,12 @@
   --col:458px;
 }
 *{box-sizing:border-box}
+html[lang="es"] .l-en,html:not([lang="es"]) .l-es{display:none!important}
+html[lang="es"] .gloss{display:none}
+.langs{float:right;display:flex;gap:2px;margin:2px 0 0 12px;padding:3px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.langs button{all:unset;cursor:pointer;font:600 12px/1 var(--sans);letter-spacing:.06em;padding:6px 10px;border-radius:12px;color:var(--soft)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.langs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 html{background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--faint)}
@@ -194,6 +203,7 @@ dialog .row2{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 <main id="read">
   __SCENE__
   <header class="top">
+    <div class="langs" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button></div>
     <h1>__TITLE__<svg viewBox="0 0 22 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9 L15 4"/><path d="M5 14 L18 13"/><path d="M4 19 L15 23"/></g></svg></h1>
     <p class="tagline">__TAGLINE__</p>
     <p class="lede">__LEDE__</p>
@@ -207,20 +217,20 @@ dialog .row2{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
     <div class="ctl"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button>
       <button type="button" id="zall" aria-label="Show all places" title="Show all places"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="4.2"/><path d="M8 1v3.2M8 11.8V15M1 8h3.2M11.8 8H15" stroke-linecap="round"/></g></svg></button></div>
   </div>
-  <div class="listhead"><span>__LIST_LABEL__</span><span id="count">__NLIST__ places</span></div>
+  <div class="listhead"><span>__LIST_LABEL__</span><span id="count">__NLIST__</span></div>
   <ol id="rows">__ROWS__</ol>
   <div id="suggWrap"></div>
   __REACH__
   <p class="edge">__EDGE__</p>
-  <div class="help"><button type="button" class="linkbtn" id="addBtn">Add a place</button><button type="button" class="linkbtn" id="notesBtn">Your notes (0)</button></div>
+  <div class="help"><button type="button" class="linkbtn" id="addBtn"><span class="l-en">Add a place</span><span class="l-es" lang="es">Añadir un sitio</span></button><button type="button" class="linkbtn" id="notesBtn">Your notes (0)</button></div>
   <section id="all-places" aria-label="Every place that was read">
-    <details><summary>All __NALL__ places that were read, with every answer</summary><ol>__ALLPLACES__</ol></details>
+    <details><summary><span class="l-en">All __NALL__ places that were read, with every answer</span><span class="l-es" lang="es">Los __NALL__ sitios leídos, con todas las respuestas</span></summary><ol>__ALLPLACES__</ol></details>
   </section>
   <footer>
-    <p>For agents and builders: the data of this page is in the JSON block <code>#city-data</code>; the plain files are
-      <a href="__PLACES_LINK__">places.json</a><span data-if="__REASONS_LINK__"> and <a href="__REASONS_LINK__">reasons.json</a></span>.
-      Every answer is a claim with its page and the day it was read. Unknown stays unknown.</p>
-    <p>__CREDIT__Map data © OpenStreetMap contributors. Built __BUILT__ from cities/__SLUG__/.</p>
+    <p><span class="l-en">For agents and builders: the data of this page is in the JSON block</span><span class="l-es" lang="es">Para agentes y desarrolladores: los datos de esta página están en el bloque JSON</span> <code>#city-data</code>; <span class="l-en">the plain files are</span><span class="l-es" lang="es">los archivos son</span>
+      <a href="__PLACES_LINK__">places.json</a><span data-if="__REASONS_LINK__"> <span class="l-en">and</span><span class="l-es" lang="es">y</span> <a href="__REASONS_LINK__">reasons.json</a></span>.
+      <span class="l-en">Every answer is a claim with its page and the day it was read. Unknown stays unknown.</span><span class="l-es" lang="es">Cada respuesta es una afirmación con su página y el día en que se leyó. Lo desconocido sigue siendo desconocido.</span></p>
+    <p>__CREDIT__<span class="l-en">Map data © OpenStreetMap contributors. Built __BUILT__ from cities/__SLUG__/.</span><span class="l-es" lang="es">Datos del mapa © colaboradores de OpenStreetMap. Generado el __BUILT__ desde cities/__SLUG__/.</span> <span class="l-es" lang="es">Textos en español traducidos por el equipo, sin revisar aún por un hablante nativo.</span></p>
   </footer>
 </main>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
@@ -232,7 +242,11 @@ dialog .row2{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 document.documentElement.classList.add("js");
 const DATA = JSON.parse(document.getElementById("city-data").textContent);
 const SLUG = "__SLUG__";
-const WORD = __WORDS_JS__;
+const WORDS = __WORDS_JS__;
+const ALT = __ALT_JS__;
+const LANG = () => document.documentElement.lang === "es" ? "es" : "en";
+const T = (en, es) => LANG() === "es" ? es : en;
+const WORD = new Proxy({}, {get: (o, k) => (WORDS[LANG()] || WORDS.en)[k]});
 const TONE = __TONES_JS__;
 const CONTACT = __CONTACT_JS__;   // who reads the notes, from the city's config.json; null = notes only leave as a file
 const SENDS = !!(CONTACT && CONTACT.key);   // with a Web3Forms key, a note is sent straight from the form
@@ -276,7 +290,7 @@ function mkIcon(p){
   const s = on ? 38 : (wide() ? 28 : 24);
   return L.divIcon({className:"", iconSize:[s,s], iconAnchor:[1,s-1],
     html:`<div class="mk t-${p.tone} ${on?'sel':''} ${off?'off':''}" style="width:${s}px;height:${s}px"><span class="b">${esc(NUM[p.id])}</span>`
-       + (on ? `<span class="lab"><b>${esc(p.name)}</b><small>${esc(TONE[p.tone].word)}</small></span>` : "") + `</div>`});
+       + (on ? `<span class="lab"><b>${esc(p.name)}</b><small>${esc(T(TONE[p.tone].word, TONE[p.tone].word_es))}</small></span>` : "") + `</div>`});
 }
 listed.forEach(p => {
   const m = L.marker([p.lat,p.lon], {icon:mkIcon(p), keyboard:true, title:`${NUM[p.id]} ${p.name}`, riseOnHover:true, zIndexOffset:ZT[p.tone]});
@@ -289,11 +303,11 @@ listed.forEach(p => {
 });
 // the quiet ones: read, and their pages give no reason; drawn faint, each readable on tap
 const quiet = PLACES.filter(p => p.tone === "quiet" && p.lat != null);
-const fmtDate = d => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}); };
+const fmtDate = d => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString(T("en-GB", "es-ES"), {day:"numeric", month:"short", year:"numeric"}); };
 let quietOn = null;
 const qIcon = p => L.divIcon({className:"", iconSize:[14,14], iconAnchor:[7,7], html:`<div class="q ${quietOn===p.id?'on':''}" title="${esc(p.name)}"><i></i></div>`});
-const qPop = p => `<div class="qpop"><b>${esc(p.name)}</b><p class="st">${esc(p.barrio)}</p><p>Quiet. Its pages were read on ${fmtDate(p.date_read)} and give no reason to talk there.</p>
-    <a href="#place-${esc(p.id)}" class="qall">The three answers and the source</a></div>`;
+const qPop = p => `<div class="qpop"><b>${esc(p.name)}</b><p class="st">${esc(p.barrio)}</p><p>${T(`Quiet. Its pages were read on ${fmtDate(p.date_read)} and give no reason to talk there.`, `Tranquilo. Sus páginas se leyeron el ${fmtDate(p.date_read)} y no dan ningún motivo para hablar allí.`)}</p>
+    <a href="#place-${esc(p.id)}" class="qall">${T("The three answers and the source", "Las tres respuestas y la fuente")}</a></div>`;
 quiet.forEach(p => {
   const m = L.marker([p.lat,p.lon], {icon:qIcon(p), keyboard:true, title:p.name, zIndexOffset:-500});
   m.bindPopup(() => qPop(p), {autoPanPaddingTopLeft:[16,60], autoPanPaddingBottomRight:[64,28]});
@@ -330,7 +344,7 @@ function applyFilter(){
   let n = 0;
   ROWS.forEach(r => { const v = show[r.tone]; r.li.hidden = !v; if (v) n++; });
   if (sel && !show[BYID[sel].tone]) open(sel, false);
-  document.getElementById("count").textContent = n === ROWS.length ? `${n} places` : `${n} of ${ROWS.length} places`;
+  document.getElementById("count").textContent = n === ROWS.length ? T(`${n} places`, `${n} sitios`) : T(`${n} of ${ROWS.length} places`, `${n} de ${ROWS.length} sitios`);
   paint();
 }
 document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
@@ -345,25 +359,29 @@ document.addEventListener("click", e => { if (e.target.closest('a[href^="#place-
 const NKEY = `talkmap-notes-${SLUG}-v1`;
 let NOTES = []; try { NOTES = JSON.parse(localStorage.getItem(NKEY) || "[]"); } catch {}
 const today = () => new Date().toISOString().slice(0,10);
-const FACT = {talk_policy:"Talk rule at the desks", talk_space:"A place to talk (not a booth)", terrace:"Terrace or patio", own_cafe:"Own café",
+const FACT_EN = {talk_policy:"Talk rule at the desks", talk_space:"A place to talk (not a booth)", terrace:"Terrace or patio", own_cafe:"Own café",
               name:"Name", address:"Address", operating:"Open or closed"};
+const FACT_ES = {talk_policy:"Norma sobre hablar en los puestos", talk_space:"Un sitio para hablar (que no sea una cabina)", terrace:"Terraza o patio",
+              own_cafe:"Cafetería propia", name:"Nombre", address:"Dirección", operating:"Abierto o cerrado"};
+const FACT = FACT_EN;                          // the email to the keeper stays in English
+const FACTL = () => T(FACT_EN, FACT_ES);       // what the visitor reads
 const placeName = id => (BYID[id] || {}).name || id;
 function okUrl(u){ try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:"; } catch { return false; } }
-const safeLink = u => okUrl(u) ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">their page</a>` : "";
-function saveNotes(){ try { localStorage.setItem(NKEY, JSON.stringify(NOTES)); } catch {} document.getElementById("notesBtn").textContent = `Your notes (${NOTES.length})`; }
+const safeLink = u => okUrl(u) ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">${T("their page", "su página")}</a>` : "";
+function saveNotes(){ try { localStorage.setItem(NKEY, JSON.stringify(NOTES)); } catch {} document.getElementById("notesBtn").textContent = T(`Your notes (${NOTES.length})`, `Tus notas (${NOTES.length})`); }
 function renderPlaceNotes(){
   document.querySelectorAll("[data-notes-for]").forEach(el => {
     const mine = NOTES.filter(n => n.place_id === el.dataset.notesFor);
     el.innerHTML = mine.map(n => n.kind === "owner"
-      ? `<p><b>The owner says</b> (${esc(n.by.name)}, ${esc(n.by.role)}): ${n.claims.map(c=>esc(FACT[c.claim]).toLowerCase()).join(", ")}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p>`
-      : `<p><b>A visitor says</b>: ${esc(FACT[n.claim])} → ${esc(n.value)}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p>`).join("");
+      ? `<p><b>${T("The owner says", "Según quien lo gestiona")}</b> (${esc(n.by.name)}, ${esc(n.by.role)}): ${n.claims.map(c=>esc(FACTL()[c.claim]).toLowerCase()).join(", ")}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">${T("Not checked yet", "Sin comprobar")}</span></p>`
+      : `<p><b>${T("A visitor says", "Según una visita")}</b>: ${esc(FACTL()[n.claim])} → ${esc(n.value)}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">${T("Not checked yet", "Sin comprobar")}</span></p>`).join("");
   });
 }
 const dlg = document.getElementById("dlg"), form = document.getElementById("dlgForm");
 function openDialog(html, onSave, quiet){
   form.innerHTML = html + `<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">`
-    + (SENDS && !quiet ? `<p class="small">Sent through Web3Forms, which emails it to ${esc(CONTACT.name)}. Your email, if you give one, is used only to reply.</p>` : "")
-    + `<p class="err" id="err"></p><div class="row2"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button type="submit" class="btn" id="dlgSave">${SENDS ? "Send to " + esc(CONTACT.name) : "Save note"}</button></div>`;
+    + (SENDS && !quiet ? `<p class="small">${T(`Sent through Web3Forms, which emails it to ${esc(CONTACT.name)}. Your email, if you give one, is used only to reply.`, `Se envía con Web3Forms, que se lo manda por correo a ${esc(CONTACT.name)}. Tu correo, si lo das, solo se usa para responderte.`)}</p>` : "")
+    + `<p class="err" id="err"></p><div class="row2"><button type="button" class="btn ghost" id="dlgCancel">${T("Cancel", "Cancelar")}</button><button type="submit" class="btn" id="dlgSave">${SENDS ? T("Send to ", "Enviar a ") + esc(CONTACT.name) : T("Save note", "Guardar nota")}</button></div>`;
   form.onsubmit = e => { e.preventDefault(); const fd = new FormData(form); BOT = !!fd.get("botcheck"); const msg = onSave(fd); if (msg){ document.getElementById("err").textContent = msg; return; } dlg.close(); };
   document.getElementById("dlgCancel").onclick = () => dlg.close();
   const clearErr = () => { const el = document.getElementById("err"); if (el) el.textContent = ""; };
@@ -372,20 +390,22 @@ function openDialog(html, onSave, quiet){
 }
 const checks = (name, opts) => opts.map(([v,t]) => `<label><input type="checkbox" name="${name}" value="${v}"> ${t}</label>`).join("");
 function ownerForm(id){
-  openDialog(`<h2>I run ${esc(placeName(id))}</h2>
-    <p class="lead">Say what is true now. Your note shows here at once, marked “not checked yet”, until the map keeper reads the page you link.</p>
-    <fieldset><legend>What do you offer now?</legend>${checks("offer",[["talk_policy","Talk rule at the desks"],["talk_space","A place to talk (not a booth)"],["terrace","Terrace or patio"],["own_cafe","Own café"]])}</fieldset>
-    <label>Your rule or the place, in your own words<textarea name="evidence" placeholder="Quiet calls are fine at the desks; long calls go to the patio."></textarea></label>
-    <label>Link to the page that says so (best: your house rules)<input type="url" name="url" placeholder="https://"></label>
-    <label>Your name<input name="name"></label>
-    <label>Your role<input name="role" placeholder="Owner, manager"></label>
-    <label>Email the map keeper may use to confirm (optional, never shown)<input type="text" name="contact"></label>`,
+  const F = FACTL();
+  openDialog(`<h2>${T("I run", "Gestiono")} ${esc(placeName(id))}</h2>
+    <p class="lead">${T("Say what is true now. Your note shows here at once, marked “not checked yet”, until the map keeper reads the page you link.",
+                        "Cuenta lo que es cierto hoy. Tu nota aparece aquí enseguida, marcada “sin comprobar”, hasta que quien cuida el mapa lea la página que enlazas.")}</p>
+    <fieldset><legend>${T("What do you offer now?", "¿Qué ofrecéis hoy?")}</legend>${checks("offer",[["talk_policy",F.talk_policy],["talk_space",F.talk_space],["terrace",F.terrace],["own_cafe",F.own_cafe]])}</fieldset>
+    <label>${T("Your rule or the place, in your own words", "Vuestra norma o el sitio, con vuestras palabras")}<textarea name="evidence" placeholder="${T("Quiet calls are fine at the desks; long calls go to the patio.", "En los puestos se puede llamar en voz baja; las llamadas largas, al patio.")}"></textarea></label>
+    <label>${T("Link to the page that says so (best: your house rules)", "Enlace a la página que lo dice (mejor: vuestras normas)")}<input type="url" name="url" placeholder="https://"></label>
+    <label>${T("Your name", "Tu nombre")}<input name="name"></label>
+    <label>${T("Your role", "Tu cargo")}<input name="role" placeholder="${T("Owner, manager", "Propietaria, encargado")}"></label>
+    <label>${T("Email the map keeper may use to confirm (optional, never shown)", "Correo para confirmarlo (opcional, nunca se muestra)")}<input type="text" name="contact"></label>`,
   fd => {
     const offer = fd.getAll("offer");
-    if (!offer.length) return "Tick at least one thing you offer.";
-    if (!fd.get("evidence").trim()) return "Write the rule or describe the place.";
-    if (fd.get("url").trim() && !okUrl(fd.get("url").trim())) return "The link should start with https://";
-    if (!fd.get("name").trim() || !fd.get("role").trim()) return "Add your name and role.";
+    if (!offer.length) return T("Tick at least one thing you offer.", "Marca al menos una cosa que ofrezcáis.");
+    if (!fd.get("evidence").trim()) return T("Write the rule or describe the place.", "Escribe la norma o describe el sitio.");
+    if (fd.get("url").trim() && !okUrl(fd.get("url").trim())) return T("The link should start with https://", "El enlace debe empezar por https://");
+    if (!fd.get("name").trim() || !fd.get("role").trim()) return T("Add your name and role.", "Añade tu nombre y tu cargo.");
     NOTES.push({kind:"owner", place_id:id, place_name:placeName(id), claims:offer.map(c=>({claim:c, value:"yes"})),
       evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"owner_note",
       by:{name:fd.get("name").trim(), role:fd.get("role").trim(), contact:fd.get("contact").trim()}, date:today()});
@@ -393,40 +413,42 @@ function ownerForm(id){
   });
 }
 function fixForm(id){
-  openDialog(`<h2>Fix a fact</h2>
-    <p class="lead">${esc(placeName(id))}. A fix needs the page that shows it and the words on that page.</p>
-    <label>Which fact<select name="claim">${Object.entries(FACT).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></label>
-    <label>Is it true now?<select name="value"><option value="yes">Yes</option><option value="no">No</option><option value="other">Other (write it below)</option></select></label>
-    <label>The words on the page (or what the photo shows)<textarea name="evidence"></textarea></label>
-    <label>Link to that page<input type="url" name="url" placeholder="https://"></label>
-    <label>Your name or handle (optional)<input name="name"></label>
-    <label>Your email, if you want an answer (optional, never shown)<input type="text" name="contact"></label>`,
+  openDialog(`<h2>${T("Fix a fact", "Corregir un dato")}</h2>
+    <p class="lead">${esc(placeName(id))}. ${T("A fix needs the page that shows it and the words on that page.", "Una corrección necesita la página que lo muestra y las palabras de esa página.")}</p>
+    <label>${T("Which fact", "Qué dato")}<select name="claim">${Object.entries(FACTL()).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></label>
+    <label>${T("Is it true now?", "¿Es cierto hoy?")}<select name="value"><option value="yes">${T("Yes", "Sí")}</option><option value="no">No</option><option value="other">${T("Other (write it below)", "Otra cosa (escríbela abajo)")}</option></select></label>
+    <label>${T("The words on the page (or what the photo shows)", "Las palabras de la página (o lo que muestra la foto)")}<textarea name="evidence"></textarea></label>
+    <label>${T("Link to that page", "Enlace a esa página")}<input type="url" name="url" placeholder="https://"></label>
+    <label>${T("Your name or handle (optional)", "Tu nombre o alias (opcional)")}<input name="name"></label>
+    <label>${T("Your email, if you want an answer (optional, never shown)", "Tu correo, si quieres respuesta (opcional, nunca se muestra)")}<input type="text" name="contact"></label>`,
   fd => {
-    if (!fd.get("evidence").trim()) return "Copy the words from the page.";
-    if (!okUrl(fd.get("url").trim())) return "Add the link to the page (https://…).";
+    if (!fd.get("evidence").trim()) return T("Copy the words from the page.", "Copia las palabras de la página.");
+    if (!okUrl(fd.get("url").trim())) return T("Add the link to the page (https://…).", "Añade el enlace a la página (https://…).");
     NOTES.push({kind:"fix", place_id:id, place_name:placeName(id), claim:fd.get("claim"), value:fd.get("value"),
       evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"visitor", by:{name:fd.get("name").trim(), contact:fd.get("contact").trim()}, date:today()});
     afterSave();
   });
 }
 function addForm(){
-  openDialog(`<h2>Add a place</h2>
-    <p class="lead">A co-working space where you may talk. ${CONTACT ? esc(CONTACT.name) : "The map keeper"} reads the page you link, finds it on the map, and adds it.</p>
-    <label>Name<input name="name"></label>
-    <label>Address<input name="address" placeholder="Street, number, postcode"></label>
-    <fieldset><legend>Why you can talk there</legend>${checks("reasons",[["policy",WORD.policy],["cafe",WORD.cafe],["terrace",WORD.terrace]])}</fieldset>
-    <label>The words on its page that show it<textarea name="evidence"></textarea></label>
-    <label>Link to that page<input type="url" name="url" placeholder="https://"></label>
-    <label>Your name or handle (optional)<input name="by"></label>
-    <label>Your email, if you want an answer (optional, never shown)<input type="text" name="contact"></label>`,
+  const keeper = CONTACT ? esc(CONTACT.name) : T("The map keeper", "Quien cuida el mapa");
+  openDialog(`<h2>${T("Add a place", "Añadir un sitio")}</h2>
+    <p class="lead">${T(`A co-working space where you may talk. ${keeper} reads the page you link, finds it on the map, and adds it.`,
+                        `Un coworking donde se pueda hablar. ${keeper} lee la página que enlazas, lo busca en el mapa y lo añade.`)}</p>
+    <label>${T("Name", "Nombre")}<input name="name"></label>
+    <label>${T("Address", "Dirección")}<input name="address" placeholder="${T("Street, number, postcode", "Calle, número, código postal")}"></label>
+    <fieldset><legend>${T("Why you can talk there", "Por qué se puede hablar allí")}</legend>${checks("reasons",[["policy",WORD.policy],["cafe",WORD.cafe],["terrace",WORD.terrace]])}</fieldset>
+    <label>${T("The words on its page that show it", "Las palabras de su página que lo muestran")}<textarea name="evidence"></textarea></label>
+    <label>${T("Link to that page", "Enlace a esa página")}<input type="url" name="url" placeholder="https://"></label>
+    <label>${T("Your name or handle (optional)", "Tu nombre o alias (opcional)")}<input name="by"></label>
+    <label>${T("Your email, if you want an answer (optional, never shown)", "Tu correo, si quieres respuesta (opcional, nunca se muestra)")}<input type="text" name="contact"></label>`,
   fd => {
     const reasons = fd.getAll("reasons");
-    if (!fd.get("name").trim()) return "Add the name.";
-    if (!fd.get("address").trim()) return "Add the address, so it can be found on the map.";
-    if (!reasons.length) return "Tick at least one reason.";
-    if (!fd.get("evidence").trim()) return "Copy the words from the page.";
-    if (!okUrl(fd.get("url").trim())) return "Add the link to the page (https://…).";
-    const nid = "new-" + fd.get("name").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    if (!fd.get("name").trim()) return T("Add the name.", "Añade el nombre.");
+    if (!fd.get("address").trim()) return T("Add the address, so it can be found on the map.", "Añade la dirección, para poder encontrarlo en el mapa.");
+    if (!reasons.length) return T("Tick at least one reason.", "Marca al menos un motivo.");
+    if (!fd.get("evidence").trim()) return T("Copy the words from the page.", "Copia las palabras de la página.");
+    if (!okUrl(fd.get("url").trim())) return T("Add the link to the page (https://…).", "Añade el enlace a la página (https://…).");
+    const nid = "new-" + fd.get("name").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     NOTES.push({kind:"add", place_id:nid, name:fd.get("name").trim(), address:fd.get("address").trim(),
       reasons, evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"visitor", by:{name:fd.get("by").trim(), contact:fd.get("contact").trim()}, date:today()});
     afterSave();
@@ -476,21 +498,23 @@ async function post(notes){
 }
 async function sendStep(notes){
   if (!SENDS) return;   // no Web3Forms key for this city: notes stay in "Your notes" and leave as a file
-  openDialog(`<h2>Sending to ${esc(CONTACT.name)}…</h2><p class="sendlead" id="sendMsg">One moment.</p>`, () => null, true);
-  document.getElementById("dlgSave").textContent = "Done"; document.getElementById("dlgCancel").hidden = true;
+  openDialog(`<h2>${T("Sending to", "Enviando a")} ${esc(CONTACT.name)}…</h2><p class="sendlead" id="sendMsg">${T("One moment.", "Un momento.")}</p>`, () => null, true);
+  document.getElementById("dlgSave").textContent = T("Done", "Hecho"); document.getElementById("dlgCancel").hidden = true;
   const res = await post(notes);
   if (res.ok){ notes.forEach(n => n.sent = today()); refresh(); }
   if (!dlg.open) return;
   const h = form.querySelector("h2"), msg = document.getElementById("sendMsg");
   if (res.ok){
-    h.textContent = res.dry ? "Ready (test run: nothing was sent)" : `Sent to ${CONTACT.name}`;
-    msg.textContent = `Thank you. ${CONTACT.name} reads the page you linked before anything on the map changes.`;
+    h.textContent = res.dry ? T("Ready (test run: nothing was sent)", "Listo (prueba: no se envió nada)") : T(`Sent to ${CONTACT.name}`, `Enviado a ${CONTACT.name}`);
+    msg.textContent = T(`Thank you. ${CONTACT.name} reads the page you linked before anything on the map changes.`,
+                        `Gracias. ${CONTACT.name} lee la página que enlazaste antes de cambiar nada en el mapa.`);
   } else {
-    h.textContent = "Not sent";
-    msg.innerHTML = `It did not go through (no connection, or the form service refused it). Your note is kept in <b>Your notes</b>, where you can send it again. Or copy it and email it to <b>${esc(addr())}</b>.`
-      + (res.why ? `<span class="small" style="display:block;margin-top:6px">The service said: ${esc(res.why)}</span>` : "")
-      + `<textarea id="mailBox" readonly>${esc(res.m.body)}</textarea><button type="button" class="btn ghost" id="mailCopy">Copy message</button>`;
-    document.getElementById("mailCopy").onclick = async e => { const btn = e.currentTarget; try { await navigator.clipboard.writeText(res.m.body); btn.textContent = "Copied"; } catch { document.getElementById("mailBox").select(); btn.textContent = "Selected: copy it by hand"; } };
+    h.textContent = T("Not sent", "No se envió");
+    msg.innerHTML = T(`It did not go through (no connection, or the form service refused it). Your note is kept in <b>Your notes</b>, where you can send it again. Or copy it and email it to <b>${esc(addr())}</b>.`,
+                     `No se pudo enviar (sin conexión, o el servicio lo rechazó). Tu nota se guarda en <b>Tus notas</b>, desde donde puedes volver a enviarla. O cópiala y mándala por correo a <b>${esc(addr())}</b>.`)
+      + (res.why ? `<span class="small" style="display:block;margin-top:6px">${T("The service said:", "El servicio dijo:")} ${esc(res.why)}</span>` : "")
+      + `<textarea id="mailBox" readonly>${esc(res.m.body)}</textarea><button type="button" class="btn ghost" id="mailCopy">${T("Copy message", "Copiar mensaje")}</button>`;
+    document.getElementById("mailCopy").onclick = async e => { const btn = e.currentTarget; try { await navigator.clipboard.writeText(res.m.body); btn.textContent = T("Copied", "Copiado"); } catch { document.getElementById("mailBox").select(); btn.textContent = T("Selected: copy it by hand", "Seleccionado: cópialo a mano"); } };
   }
 }
 const suggMarkers = {};
@@ -502,30 +526,32 @@ function renderSuggested(){
     m.on("click", () => { const c = document.querySelector(`[data-sugg="${CSS.escape(n.place_id)}"]`); if (c) c.scrollIntoView({block:"nearest"}); });
     m.addTo(map); suggMarkers[n.place_id] = m;
   });
-  document.getElementById("suggWrap").innerHTML = adds.length ? `<p class="count">Suggested here, not checked yet:</p>` +
-    adds.map(n => `<div class="pnotes" data-sugg="${esc(n.place_id)}"><p><b>${esc(n.name)}</b> (${n.reasons.map(k=>esc(WORD[k])).join(", ")}). “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p></div>`).join("") : "";
+  document.getElementById("suggWrap").innerHTML = adds.length ? `<p class="count">${T("Suggested here, not checked yet:", "Sugeridos aquí, sin comprobar:")}</p>` +
+    adds.map(n => `<div class="pnotes" data-sugg="${esc(n.place_id)}"><p><b>${esc(n.name)}</b> (${n.reasons.map(k=>esc(WORD[k])).join(", ")}). “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">${T("Not checked yet", "Sin comprobar")}</span></p></div>`).join("") : "";
 }
 document.getElementById("addBtn").addEventListener("click", () => addForm());
 document.getElementById("notesBtn").addEventListener("click", () => {
   const json = JSON.stringify({format:"talkers-chart-notes", version:1, city:SLUG, exported:today(), notes:NOTES}, null, 1);
-  openDialog(`<h2>Your notes</h2>
-    <p class="lead">They live in this browser only until you send them. ${CONTACT ? esc(CONTACT.name) : "The map keeper"} checks each link before anything on the map changes.</p>
-    ${NOTES.length ? `<ul class="nlist">${NOTES.map((n,i)=>`<li><span>${n.kind==="add" ? "New place: " + esc(n.name) : (n.kind==="owner" ? "Owner note: " : "Fix: ") + esc(n.place_name || "")} ${n.sent ? `<span class="sent">sent ${esc(n.sent)}</span>` : `<span class="unchecked">not sent</span>`}</span><button type="button" class="linkbtn" data-del="${i}">Delete</button></li>`).join("")}</ul>` : `<p class="small">No notes yet.</p>`}
-    ${SENDS && NOTES.some(n => !n.sent) ? `<p><button type="button" class="btn" id="sendAll">Send ${NOTES.filter(n => !n.sent).length > 1 ? "the " + NOTES.filter(n => !n.sent).length + " unsent notes" : "the unsent note"} to ${esc(CONTACT.name)}</button></p>` : ""}
-    <p class="small">For the map keeper's checker, the same notes as a file:</p>
+  const keeper = CONTACT ? esc(CONTACT.name) : T("The map keeper", "Quien cuida el mapa");
+  openDialog(`<h2>${T("Your notes", "Tus notas")}</h2>
+    <p class="lead">${T(`They live in this browser only until you send them. ${keeper} checks each link before anything on the map changes.`,
+                        `Solo están en este navegador hasta que las envíes. ${keeper} comprueba cada enlace antes de cambiar nada en el mapa.`)}</p>
+    ${NOTES.length ? `<ul class="nlist">${NOTES.map((n,i)=>`<li><span>${n.kind==="add" ? T("New place: ", "Sitio nuevo: ") + esc(n.name) : (n.kind==="owner" ? T("Owner note: ", "Nota de quien lo gestiona: ") : T("Fix: ", "Corrección: ")) + esc(n.place_name || "")} ${n.sent ? `<span class="sent">${T("sent", "enviada el")} ${esc(n.sent)}</span>` : `<span class="unchecked">${T("not sent", "sin enviar")}</span>`}</span><button type="button" class="linkbtn" data-del="${i}">${T("Delete", "Borrar")}</button></li>`).join("")}</ul>` : `<p class="small">${T("No notes yet.", "Todavía no hay notas.")}</p>`}
+    ${SENDS && NOTES.some(n => !n.sent) ? `<p><button type="button" class="btn" id="sendAll">${(u => u > 1 ? T(`Send the ${u} unsent notes to `, `Enviar las ${u} notas sin enviar a `) : T("Send the unsent note to ", "Enviar la nota sin enviar a "))(NOTES.filter(n => !n.sent).length)}${esc(CONTACT.name)}</button></p>` : ""}
+    <p class="small">${T("For the map keeper's checker, the same notes as a file:", "Para la comprobación de quien cuida el mapa, las mismas notas como archivo:")}</p>
     <textarea id="exportBox" readonly>${esc(json)}</textarea>
-    <div class="row2" style="justify-content:flex-start"><button type="button" class="btn ghost" id="copyBtn">Copy</button><button type="button" class="btn ghost" id="dlBtn">Download file</button></div>`,
+    <div class="row2" style="justify-content:flex-start"><button type="button" class="btn ghost" id="copyBtn">${T("Copy", "Copiar")}</button><button type="button" class="btn ghost" id="dlBtn">${T("Download file", "Descargar archivo")}</button></div>`,
   () => null, true);
-  document.getElementById("dlgSave").textContent = "Done";
+  document.getElementById("dlgSave").textContent = T("Done", "Hecho");
   document.getElementById("dlgCancel").hidden = true;
   document.getElementById("copyBtn").onclick = async e => {
     const btn = e.currentTarget, box = document.getElementById("exportBox"); box.select();
-    try { await navigator.clipboard.writeText(box.value); btn.textContent = "Copied"; }
-    catch { btn.textContent = document.execCommand("copy") ? "Copied" : "Select and copy by hand"; }
+    try { await navigator.clipboard.writeText(box.value); btn.textContent = T("Copied", "Copiado"); }
+    catch { btn.textContent = document.execCommand("copy") ? T("Copied", "Copiado") : T("Select and copy by hand", "Selecciona y copia a mano"); }
   };
   document.getElementById("dlBtn").onclick = e => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
-    a.download = `talkmap-notes-${SLUG}-${today()}.json`; a.click(); e.currentTarget.textContent = "Downloaded";
+    a.download = `talkmap-notes-${SLUG}-${today()}.json`; a.click(); e.currentTarget.textContent = T("Downloaded", "Descargado");
   };
   const sa = document.getElementById("sendAll");
   if (sa) sa.onclick = () => { dlg.close(); setTimeout(() => sendStep(NOTES.filter(n => !n.sent)), 0); };
@@ -537,7 +563,25 @@ document.addEventListener("click", e => {
   const o = e.target.closest("[data-owner]"); if (o){ ownerForm(o.dataset.owner); return; }
   const f = e.target.closest("[data-fix]"); if (f){ fixForm(f.dataset.fix); }
 });
-refresh(); applyFilter();
+// ---------- language: the toggle, and everything drawn by script redrawn in the chosen language ----------
+function applyLang(save){
+  const l = LANG();
+  if (save){ try { localStorage.setItem("talkable-lang", l); } catch {} }
+  document.querySelectorAll(".langs [data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  const lab = (sel, en, es) => { const el = document.querySelector(sel); if (el){ el.setAttribute("aria-label", T(en, es)); if (el.title) el.title = T(en, es); } };
+  lab("#zin", "Zoom in", "Acercar"); lab("#zout", "Zoom out", "Alejar"); lab("#zall", "Show all places", "Ver todos los sitios");
+  lab(".chips", "Show places by how you may talk there", "Ver sitios según cómo se puede hablar");
+  lab("#map", `Map of ${DATA.city.city}`, `Mapa de ${DATA.city.city}`);
+  lab("#all-places", "Every place that was read", "Todos los sitios leídos");
+  if (vid){ vid.setAttribute("aria-label", ALT[l] || ALT.en); vid.title = T("Play the scene again", "Volver a ver la escena"); }
+  const img = document.querySelector(".scene img"); if (img && ALT[l]) img.alt = ALT[l];
+  refresh(); applyFilter(); map.closePopup();
+}
+document.querySelectorAll(".langs [data-lang]").forEach(b => b.addEventListener("click", () => {
+  if (LANG() === b.dataset.lang) return;
+  document.documentElement.lang = b.dataset.lang; applyLang(true);
+}));
+applyLang(false);
 </script>
 </body>
 </html>

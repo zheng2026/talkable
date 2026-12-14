@@ -3,7 +3,7 @@
 *Some of us work by talking.* A map of co-working spaces where you can talk out loud, for example to your AI agents,
 without hiding in a phone booth. It starts with Valencia; a city is a folder of data, so anyone can add theirs.
 
-Every place is sorted by what its own pages say:
+In English and Spanish (it follows your browser; the EN / ES toggle switches). Every place is sorted by what its own pages say:
 
 | Type | Means |
 |---|---|

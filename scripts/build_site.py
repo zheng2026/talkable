@@ -43,6 +43,8 @@ for c in cities:
     for f in ("config.json", "places.json", "reasons.json", "prices.json"):
         if (ROOT / "cities" / c / f).exists():
             shutil.copy2(ROOT / "cities" / c / f, SITE / "cities" / c / f)
+    if (ROOT / "cities" / c / "i18n").is_dir():
+        shutil.copytree(ROOT / "cities" / c / "i18n", SITE / "cities" / c / "i18n")
     cfg = json.loads((ROOT / "cities" / c / "config.json").read_text())
     rows.append(f'<li><a href="/{html.escape(c)}/">{html.escape(cfg.get("city", c))}</a></li>')
 

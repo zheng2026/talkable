@@ -126,6 +126,28 @@ for r in records:
     r["price_none"] = (PR or {}).get("none", {}).get(r["id"])
     r["price_read"] = (PR or {}).get("read_on")
 
+# ---- Spanish (2026-12-14): the page carries both languages; the visitor's browser or the ES/EN toggle picks one ----
+efile = CITY / "i18n" / "es.json"
+ESD = json.loads(efile.read_text()) if efile.exists() else {}
+ESL = ESD.get("look") or {}
+def bi(en, es):
+    """Both languages, already escaped; the page shows one (CSS on html[lang])."""
+    return en if es is None or es == en else f'<span class="l-en">{en}</span><span class="l-es" lang="es">{es}</span>'
+MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
+def date_es(d):
+    try:
+        x = datetime.date.fromisoformat(d); return f"{x.day} {MES[x.month-1]} {x.year}"
+    except ValueError:
+        return E(d)
+def money_es(x):
+    whole = abs(x - round(x)) < 0.005
+    t = f"{x:,.0f}" if whole else f"{x:,.2f}"
+    return t.replace(",", "_").replace(".", ",").replace("_", ".") + " €"
+tone_es = {t: (ESL.get("tones") or {}).get(t) for t in TONES}
+words_es = {"policy": "Se puede hablar", "cafe": "Cafetería propia", "terrace": "Terraza", **(ESL.get("words") or {})}
+note_es = lambda r: (ESD.get("notes") or {}).get(r["id"])
+none_es = lambda r: (ESD.get("price_none") or {}).get(r["id"])
+
 REC = {r["id"]: r for r in records}
 host = lambda u: re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
 def date(d):
@@ -135,6 +157,8 @@ def date(d):
         return E(d)
 VAL = {"yes": "yes", "no": "no", "not_found": "not found on its pages", "unclear": "its pages disagree"}
 FIELD = {"policy": "Talk rule", "cafe": "Own café", "terrace": "Terrace"}
+FIELD_ES = {"policy": "Norma sobre hablar", "cafe": "Cafetería propia", "terrace": "Terraza"}
+VAL_ES = {"yes": "sí", "no": "no", "not_found": "no aparece en sus páginas", "unclear": "sus páginas no coinciden"}
 
 # ---- the numbered list: every place with a tone (not the quiet ones), by tone, then by name ----
 listed = sorted([r for r in records if r["tone"] != "quiet"], key=lambda r: (TONES.index(r["tone"]), r["name"].lower()))
@@ -143,54 +167,69 @@ for i, r in enumerate(listed, 1):
     r["n"] = str(i).zfill(NUMW)
 
 PER = {"day": "Day pass", "month": "Month, cheapest desk"}
+PER_ES = {"day": "Pase de día", "month": "Mes, puesto más barato"}
 VN = lambda: E(VAT.get("name", "VAT"))
 def price_short(r):
     c = r["prices"].get("day") or r["prices"].get("month")
     if not c:
         return ""
-    unit = "a day" if c["per"] == "day" else "a month"
-    fr = "from " if c.get("from") else ""
+    unit, unit_es = ("a day", "al día") if c["per"] == "day" else ("a month", "al mes")
+    fr, fr_es = ("from ", "desde ") if c.get("from") else ("", "")
     if c["iva"] == "unstated":
-        return f'{fr}{money(c["eur"])} {unit}, {VN()} not stated'
-    return f'{fr}{money(c["eur_with_vat"])} {unit} with {VN()}'
+        return bi(f'{fr}{money(c["eur"])} {unit}, {VN()} not stated', f'{fr_es}{money_es(c["eur"])} {unit_es}, {VN()} sin indicar')
+    return bi(f'{fr}{money(c["eur_with_vat"])} {unit} with {VN()}', f'{fr_es}{money_es(c["eur_with_vat"])} {unit_es} con {VN()}')
 def price_html(r):
     pct = f'{VAT["rate"]*100:g} %'
     if not r["prices"]:
         if r.get("price_none"):
-            return (f'<div class="price"><p class="plab">Prices</p><p class="pnone">No price published on its own site '
-                    f'(read {date(r["price_read"])}): {E(r["price_none"])}</p></div>')
+            return (f'<div class="price"><p class="plab">{bi("Prices", "Precios")}</p><p class="pnone">'
+                    + bi(f'No price published on its own site (read {date(r["price_read"])}): {E(r["price_none"])}',
+                         f'Su web no publica precios (leído el {date_es(r["price_read"])}): {E(none_es(r) or r["price_none"])}')
+                    + '</p></div>')
         return ""
     rows = []
     for per in ("day", "month"):
         c = r["prices"].get(per)
         if not c:
             continue
-        fr = "from " if c.get("from") else ""
+        fr, fr_es = ("from ", "desde ") if c.get("from") else ("", "")
         if c["iva"] == "plus":
-            amt = f'<b>{fr}{money(c["eur_with_vat"])}</b> <span class="pas">({money(c["eur"])} + {VN()}, as published)</span>'
+            amt = bi(f'<b>{fr}{money(c["eur_with_vat"])}</b> <span class="pas">({money(c["eur"])} + {VN()}, as published)</span>',
+                     f'<b>{fr_es}{money_es(c["eur_with_vat"])}</b> <span class="pas">({money_es(c["eur"])} + {VN()}, como lo publican)</span>')
         elif c["iva"] == "incl":
-            amt = f'<b>{fr}{money(c["eur_with_vat"])}</b> <span class="pas">({VN()} included, as published)</span>'
+            amt = bi(f'<b>{fr}{money(c["eur_with_vat"])}</b> <span class="pas">({VN()} included, as published)</span>',
+                     f'<b>{fr_es}{money_es(c["eur_with_vat"])}</b> <span class="pas">({VN()} incluido, como lo publican)</span>')
         else:
-            amt = (f'<b>{fr}{money(c["eur"])}</b> <span class="pas">as published; the page does not say whether {VN()} is included '
-                   f'({money(c["eur_with_vat_if_not_included"])} if it is added)</span>')
+            amt = bi(f'<b>{fr}{money(c["eur"])}</b> <span class="pas">as published; the page does not say whether {VN()} is included '
+                     f'({money(c["eur_with_vat_if_not_included"])} if it is added)</span>',
+                     f'<b>{fr_es}{money_es(c["eur"])}</b> <span class="pas">como lo publican; la página no dice si incluye el {VN()} '
+                     f'({money_es(c["eur_with_vat_if_not_included"])} si se añade)</span>')
         q = f'“{E(c["quote"])}”' + (f' … “{E(c["iva_quote"])}”' if c.get("iva_quote") else "")
-        rows.append(f'<p class="pr"><span class="pk">{PER[per]}</span> {amt}</p>'
+        rows.append(f'<p class="pr"><span class="pk">{bi(PER[per], PER_ES[per])}</span> {amt}</p>'
                     f'<p class="srcl"><span class="pq" lang="es">{q}</span> · <a href="{E(c["url"])}" target="_blank" rel="noopener">'
-                    f'{E(host(c["url"]))} ↗</a> · read {date(c["date_read"])}</p>')
-    return f'<div class="price"><p class="plab">Prices, with {VN()} ({pct})</p>{"".join(rows)}</div>'
+                    f'{E(host(c["url"]))} ↗</a> · {bi("read " + date(c["date_read"]), "leído el " + date_es(c["date_read"]))}</p>')
+    return f'<div class="price"><p class="plab">{bi(f"Prices, with {VN()} ({pct})", f"Precios, con {VN()} ({pct})")}</p>{"".join(rows)}</div>'
 
 def why(r):
     rs, t = r["reasons"], r["tone"]
     if t == "think":
-        return "Its own words: you may talk at the desks."
+        return bi("Its own words: you may talk at the desks.", "En sus propias palabras: se puede hablar en los puestos.")
     if t == "keep":
-        return f"Its own words: you may talk at the desks, quietly (“{E(rs['policy']['voice_words'])}”)."
+        vw = E(rs['policy']['voice_words'])
+        return bi(f"Its own words: you may talk at the desks, quietly (“{vw}”).",
+                  f"En sus propias palabras: se puede hablar en los puestos, en voz baja (“{vw}”).")
     if t == "outside":
-        has = [w for k, w in (("cafe", "its own café"), ("terrace", "a terrace")) if rs[k]["value"] == "yes"]
+        has = [k for k in ("cafe", "terrace") if rs[k]["value"] == "yes"]
+        en_has = " and ".join({"cafe": "its own café", "terrace": "a terrace"}[k] for k in has)
+        es_has = " y ".join({"cafe": "cafetería propia", "terrace": "terraza"}[k] for k in has)
+        pv = rs["policy"]["value"]
         desk = {"no": "Its pages ask for quiet at the desks", "unclear": "Its pages disagree about talking at the desks"}.get(
-            rs["policy"]["value"], "Its pages say nothing about talking at the desks")
-        return f"{desk}; it has {' and '.join(has)} to talk in."
-    return f"Not checked yet: on {date(r['date_read'])} its pages could not be read, or they disagree."
+            pv, "Its pages say nothing about talking at the desks")
+        desk_es = {"no": "Sus páginas piden silencio en los puestos", "unclear": "Sus páginas no coinciden sobre hablar en los puestos"}.get(
+            pv, "Sus páginas no dicen nada sobre hablar en los puestos")
+        return bi(f"{desk}; it has {en_has} to talk in.", f"{desk_es}; tiene {es_has} para hablar.")
+    return bi(f"Not checked yet: on {date(r['date_read'])} its pages could not be read, or they disagree.",
+              f"Sin comprobar todavía: el {date_es(r['date_read'])} no se pudieron leer sus páginas, o no coinciden.")
 
 def row_html(r):
     t = r["tone"]
@@ -200,35 +239,38 @@ def row_html(r):
         if c["value"] != "yes" or not c.get("quote"):
             continue
         lang = ' lang="es"' if c.get("quote_en") else ""
-        said.append(f'<figure class="said"><figcaption>{E(FIELD[k])}</figcaption><blockquote{lang}>“{E(c["quote"])}”</blockquote>'
+        said.append(f'<figure class="said"><figcaption>{bi(E(FIELD[k]), E(FIELD_ES[k]))}</figcaption><blockquote{lang}>“{E(c["quote"])}”</blockquote>'
                     + (f'<p class="gloss">{E(c["quote_en"])}</p>' if c.get("quote_en") else "")
-                    + f'<p class="srcl"><a href="{E(c["url"])}" target="_blank" rel="noopener">{E(host(c["url"]))} ↗</a> · read {date(r["date_read"])}</p></figure>')
+                    + f'<p class="srcl"><a href="{E(c["url"])}" target="_blank" rel="noopener">{E(host(c["url"]))} ↗</a> · '
+                      f'{bi("read " + date(r["date_read"]), "leído el " + date_es(r["date_read"]))}</p></figure>')
     return (f'<li class="row t-{t}" id="row-{E(r["id"])}" data-id="{E(r["id"])}" data-tone="{t}" data-n="{r["n"]}">'
             f'<button type="button" class="rowhead" aria-expanded="false" aria-controls="body-{E(r["id"])}">'
             f'<span class="num" aria-hidden="true">{r["n"]}</span><span class="nm"><span class="name">{E(r["name"])}</span>'
-            f'<span class="sub">{E(r["barrio"])} · {E(tones[t]["word"])}</span>'
+            f'<span class="sub">{E(r["barrio"])} · {bi(E(tones[t]["word"]), E(tone_es[t]) if tone_es[t] else None)}</span>'
             + (f'<span class="sub psub">{price_short(r)}</span>' if price_short(r) else "")
             + '</span><span class="pm" aria-hidden="true"></span></button>'
             f'<div class="body" id="body-{E(r["id"])}"><p class="why">{why(r)}</p>{"".join(said)}{price_html(r)}'
-            + (f'<p class="note">Worth knowing: {E(r["note"])}</p>' if r["note"] else "")
-            + f'<p class="act"><button type="button" class="linkbtn onmap onmapbtn">On the map ↑</button>'
-              f'<button type="button" class="linkbtn" data-owner="{E(r["id"])}">I run this space</button>'
-              f'<button type="button" class="linkbtn" data-fix="{E(r["id"])}">Fix a fact</button>'
-              f'<a class="linkbtn" href="#place-{E(r["id"])}">All three answers</a></p>'
+            + (f'<p class="note">{bi("Worth knowing: " + E(r["note"]), "A tener en cuenta: " + E(note_es(r) or r["note"]))}</p>' if r["note"] else "")
+            + f'<p class="act"><button type="button" class="linkbtn onmap onmapbtn">{bi("On the map ↑", "En el mapa ↑")}</button>'
+              f'<button type="button" class="linkbtn" data-owner="{E(r["id"])}">{bi("I run this space", "Gestiono este espacio")}</button>'
+              f'<button type="button" class="linkbtn" data-fix="{E(r["id"])}">{bi("Fix a fact", "Corregir un dato")}</button>'
+              f'<a class="linkbtn" href="#place-{E(r["id"])}">{bi("All three answers", "Las tres respuestas")}</a></p>'
             + f'<div class="pnotes" data-notes-for="{E(r["id"])}"></div></div></li>')
 
 def place_html(r):
-    st = tones[r["tone"]]["word"] if r["tone"] in tones else "quiet: no reason found"
+    st = (bi(E(tones[r["tone"]]["word"]), E(tone_es[r["tone"]]) if tone_es.get(r["tone"]) else None) if r["tone"] in tones
+          else bi("quiet: no reason found", "tranquilo: sin motivo para hablar"))
     rows = []
     for k in ORDER:
         c = r["reasons"][k]
         q = (f' “{E(c["quote"])}” <a href="{E(c["url"])}" target="_blank" rel="noopener">{E(host(c["url"]))}</a>' if c.get("quote") else "")
-        rows.append(f'<dt>{E(words[k])}</dt><dd data-reason="{k}" data-value="{E(c["value"])}">{E(VAL.get(c["value"], c["value"]))}{q}</dd>')
+        rows.append(f'<dt>{bi(E(words[k]), E(words_es[k]))}</dt><dd data-reason="{k}" data-value="{E(c["value"])}">'
+                    f'{bi(E(VAL.get(c["value"], c["value"])), E(VAL_ES.get(c["value"], c["value"])))}{q}</dd>')
     if price_short(r):
-        rows.append(f'<dt>Price</dt><dd data-price="1">{price_short(r)}</dd>')
+        rows.append(f'<dt>{bi("Price", "Precio")}</dt><dd data-price="1">{price_short(r)}</dd>')
     return (f'<li id="place-{E(r["id"])}" data-status="{r["status"]}"><h3>{E(r["name"])}</h3>'
-            f'<p class="where">{E(r["barrio"])} · {st} · read {date(r["date_read"])}</p><dl>{"".join(rows)}</dl>'
-            + (f'<p class="note">{E(r["note"])}</p>' if r["note"] else "") + '</li>')
+            f'<p class="where">{E(r["barrio"])} · {st} · {bi("read " + date(r["date_read"]), "leído el " + date_es(r["date_read"]))}</p><dl>{"".join(rows)}</dl>'
+            + (f'<p class="note">{bi(E(r["note"]), E(note_es(r) or r["note"]))}</p>' if r["note"] else "") + '</li>')
 
 order_all = sorted(records, key=lambda r: ({"yes": 0, "unverified": 1, "no": 2}[r["status"]], r["name"].lower()))
 n = {s: sum(r["status"] == s for r in records) for s in ("yes", "no", "unverified")}
@@ -243,6 +285,10 @@ edge = (f"{len(records)} places were read" + (f" on {date(read_dates[-1])}" if l
         f" ({nt['think']} think out loud, {nt['keep']} keep it down, {nt['outside']} take it outside) and {n['unverified']} could not be checked."
         f" The other {n['no']} gave no reason to talk; they are the small dots on the map."
         + (" The grey lines under the quotes are rough English translations." if any(c.get("quote_en") for r in records for c in r["reasons"].values()) else ""))
+tw_es = lambda t: (tone_es.get(t) or tones[t]["word"]).lower()
+edge_es = (f"Se leyeron {len(records)} sitios" + (f" el {date_es(read_dates[-1])}" if len(read_dates) == 1 else "") + f". {n['yes']} dieron un motivo con sus propias palabras"
+           f" ({nt['think']} {tw_es('think')}, {nt['keep']} {tw_es('keep')}, {nt['outside']} {tw_es('outside')}) y {n['unverified']} no se pudieron comprobar."
+           f" Los otros {n['no']} no dieron ningún motivo para hablar: son los puntos pequeños del mapa.")
 
 data = {
  "format": "talk-map-city/1",
@@ -310,8 +356,9 @@ def face(fam, f, style, wght):
     return f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,{b}) format("woff2");font-style:{style};font-weight:{wght};font-display:swap}}'
 fonts_css = (face("Out Serif", "source-serif-4-opsz.woff2", "normal", "200 900") + face("Out Serif", "source-serif-4-opsz-italic.woff2", "italic", "200 900")
              + face("Out Sans", "dm-sans.woff2", "normal", "100 1000"))
-chip = lambda tg, t: (f'<button type="button" class="chip t-{t}" data-t="{t}" aria-pressed="true"><i></i>{E(tones[t]["word"])}</button>' if tg == "chip"
-                      else f'<span class="lg t-{t}"><i></i>{E(tones[t]["word"])}</span>')
+TW = lambda t: bi(E(tones[t]["word"]), E(tone_es[t]) if tone_es[t] else None)
+chip = lambda tg, t: (f'<button type="button" class="chip t-{t}" data-t="{t}" aria-pressed="true"><i></i>{TW(t)}</button>' if tg == "chip"
+                      else f'<span class="lg t-{t}"><i></i>{TW(t)}</span>')
 credit = (look.get("media") or {}).get("credit")
 # who reads the notes (config.json "contact"); the address is split so it is not one plain string in the page
 contact = cfg.get("contact") if isinstance(cfg.get("contact"), dict) and "@" in str(cfg["contact"].get("email", "")) else None
@@ -320,25 +367,33 @@ if contact:
     cname = contact.get("name") or "the map keeper"
     key = contact.get("web3forms_key") or ""
     contact_js = json.dumps({"name": cname, "u": cu, "d": cd, "key": key}, ensure_ascii=False).replace("</", "<\\/")
-    reach = (f'<p class="reach" id="reach">Do you run one of these spaces, or see something wrong? Open the place and choose '
-             f'<b>I run this space</b> or <b>Fix a fact</b>. Missing a space? <b>Add a place</b>. '
-             + (f'Each one is sent to {E(cname)}, ' if key else f'Each one becomes an email to {E(cname)}, ')
-             + 'who reads the page you link before anything on the map changes.</p>')
+    reach = ('<p class="reach" id="reach">' + bi(
+        f'Do you run one of these spaces, or see something wrong? Open the place and choose '
+        f'<b>I run this space</b> or <b>Fix a fact</b>. Missing a space? <b>Add a place</b>. '
+        + (f'Each one is sent to {E(cname)}, ' if key else f'Each one becomes an email to {E(cname)}, ')
+        + 'who reads the page you link before anything on the map changes.',
+        f'¿Gestionas uno de estos espacios o ves algo que no está bien? Abre el sitio y elige '
+        f'<b>Gestiono este espacio</b> o <b>Corregir un dato</b>. ¿Falta un espacio? <b>Añadir un sitio</b>. '
+        + f'Cada nota le llega a {E(cname)}, que lee la página que enlazas antes de cambiar nada en el mapa.') + '</p>')
 else:
     contact_js, reach = "null", ""
 rel = OPT_LINK or "../../../cities/" + slug
 parts = {
- "__LANG__": "en", "__TITLE__": E(title), "__LEDE__": E(lede), "__CSSVARS__": cssvars, "__CITY__": E(city), "__SLUG__": E(slug),
- "__TAGLINE__": E(tagline), "__LIST_LABEL__": E(list_label), "__NLIST__": str(len(listed)),
+ "__LANG__": "en", "__TITLE__": E(title), "__LEDE__": bi(E(lede), E(ESL["lede"]) if ESL.get("lede") else None),
+ "__LEDE_META__": E(lede), "__CSSVARS__": cssvars, "__CITY__": E(city), "__SLUG__": E(slug),
+ "__TAGLINE__": bi(E(tagline), E(ESL["tagline"]) if ESL.get("tagline") else None),
+ "__LIST_LABEL__": bi(E(list_label), E(ESL.get("list_label") or f"Se oye en {city}")), "__NLIST__": str(len(listed)),
  "__ROWS__": "".join(row_html(r) for r in listed),
  "__CHIPS__": "".join(chip("chip", t) for t in TONES), "__LEGEND__": "".join(chip("lg", t) for t in TONES),
- "__MAPMETA__": E(f"{len(records)} places read" + (f" · {date(read_dates[-1])}" if len(read_dates) == 1 else "")),
- "__CREDIT__": (E(credit) + ". ") if credit else "", "__FONTS__": fonts_css,
+ "__MAPMETA__": bi(E(f"{len(records)} places read" + (f" · {date(read_dates[-1])}" if len(read_dates) == 1 else "")),
+                   E(f"{len(records)} sitios leídos" + (f" · {date_es(read_dates[-1])}" if len(read_dates) == 1 else ""))),
+ "__CREDIT__": (bi(E(credit), E((ESL.get("media") or {}).get("credit")) if (ESL.get("media") or {}).get("credit") else None) + ". ") if credit else "", "__FONTS__": fonts_css,
  "__CONTACT_JS__": contact_js, "__REACH__": reach,
- "__TONES_JS__": json.dumps(tones, ensure_ascii=False).replace("</", "<\\/"),
- "__ALLPLACES__": "".join(place_html(r) for r in order_all), "__NALL__": str(len(records)), "__EDGE__": E(edge),
+ "__TONES_JS__": json.dumps({t: {**tones[t], "word_es": tone_es[t] or tones[t]["word"]} for t in TONES}, ensure_ascii=False).replace("</", "<\\/"),
+ "__ALLPLACES__": "".join(place_html(r) for r in order_all), "__NALL__": str(len(records)), "__EDGE__": bi(E(edge), E(edge_es)),
  "__PLACES_LINK__": f"{rel}/places.json", "__REASONS_LINK__": f"{rel}/reasons.json" if rmap else "",
- "__WORDS_JS__": json.dumps(words, ensure_ascii=False).replace("</", "<\\/"),
+ "__WORDS_JS__": json.dumps({"en": words, "es": words_es}, ensure_ascii=False).replace("</", "<\\/"),
+ "__ALT_JS__": json.dumps({"en": (look.get("media") or {}).get("alt", ""), "es": (ESL.get("media") or {}).get("alt") or (look.get("media") or {}).get("alt", "")}, ensure_ascii=False).replace("</", "<\\/"),
  "__BUILT__": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
 }
 for ph in list(parts) + ["__SCENE__", "__LEAFLET_CSS__", "__LEAFLET_JS__", "__DATA_JSON__"]:

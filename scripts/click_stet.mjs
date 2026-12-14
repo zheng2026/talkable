@@ -58,7 +58,7 @@ const STATE = `(() => {
   const mk = [...document.querySelectorAll('.mk')].filter(vis).length, mkOff = document.querySelectorAll('.mk.off').length;
   const mkSel = t(document.querySelector('.mk.sel .lab')), openRow = t(document.querySelector('.row.open .rowhead'));
   const rows = [...document.querySelectorAll('#rows .row')].filter(vis).length, sy = Math.round(window.scrollY);
-  return { mailHref, mailBody, zoom, mk, mkOff, mkSel, openRow, rows, scrollY: sy, off, signs, dots, pts, ptsFaded, lit, lines, count, cardText, openLine, dlg, notes, picking, sugg, placeNotes, allOpen, hash, video, btns, popup: popup.replace(/\\s+/g,' ').slice(0,140), err, reduced, filmDom, quiet };
+  return { lang: document.documentElement.lang, h1: t(document.querySelector('h1')), tagline: t(document.querySelector('.tagline')), mailHref, mailBody, zoom, mk, mkOff, mkSel, openRow, rows, scrollY: sy, off, signs, dots, pts, ptsFaded, lit, lines, count, cardText, openLine, dlg, notes, picking, sugg, placeNotes, allOpen, hash, video, btns, popup: popup.replace(/\\s+/g,' ').slice(0,140), err, reduced, filmDom, quiet };
 })()`;
 
 async function centre(sel, nth = 0) {
@@ -81,6 +81,8 @@ const KEYS = { Escape: { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 2
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: W < 640 ? 2 : 1, mobile: W < 640 });
   if (process.env.REDUCED) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  // ACCEPT_LANG="es-ES,es" makes the page see a Spanish-speaking browser (navigator.languages), for the language detection test
+  if (process.env.ACCEPT_LANG) { const v = await send('Browser.getVersion'); await send('Emulation.setUserAgentOverride', { userAgent: v.result.userAgent, acceptLanguage: process.env.ACCEPT_LANG }); }
   await send('Page.navigate', { url }); await sleep(3500);
   if (shots) mkdirSync(shots, { recursive: true });
   const log = [{ step: 'loaded', state: await ev(STATE) }];
@@ -88,6 +90,7 @@ const KEYS = { Escape: { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 2
     let did;
     if (s.click) { const c = await centre(s.click, s.nth || 0); await sleep(250);
       if (!c) did = 'NOT FOUND: ' + s.click; else { const c2 = await centre(s.click, s.nth || 0); await mouse(c2.x, c2.y); did = `mouse click at ${Math.round(c2.x)},${Math.round(c2.y)} on "${c2.label}" (${c2.n} such)`; } }
+    else if (s.reload) { await send('Page.reload', { ignoreCache: false }); await sleep(2500); did = 'page reloaded'; }
     else if (s.clickAt) { await mouse(s.clickAt[0], s.clickAt[1]); did = `mouse click at ${s.clickAt}`; }
     else if (s.key) { const k = KEYS[s.key]; await send('Input.dispatchKeyEvent', { type: 'keyDown', ...k }); await send('Input.dispatchKeyEvent', { type: 'keyUp', ...k }); did = 'key ' + s.key; }
     else if (s.type) { const c = await centre(s.into); if (!c) did = 'NOT FOUND: ' + s.into; else { await mouse(c.x, c.y); await sleep(150); await send('Input.insertText', { text: s.type }); did = `typed "${s.type}" into "${c.label}"`; } }
