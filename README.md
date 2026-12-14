@@ -1,4 +1,4 @@
-# Out Loud: places where you can talk while you work
+# Talkable: places where you can talk while you work
 
 *Some of us work by talking.* A map of co-working spaces where you can talk out loud, for example to your AI agents,
 without hiding in a phone booth. It starts with Valencia; a city is a folder of data, so anyone can add theirs.

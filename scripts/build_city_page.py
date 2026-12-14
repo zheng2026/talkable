@@ -30,9 +30,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "mocks/stet_2026-12-14/src"
 E = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
-if len(sys.argv) != 2:
+# options (2026-12-14, for the website build in scripts/build_site.py):
+#   --out DIR         write the pages to DIR instead of mocks/stet_2026-12-14/<city>/
+#   --data-link REL   relative link from the page to the city's data files (default ../../../cities/<city>)
+#   --no-media        leave the city's picture or film out (the page draws its banner)
+#   --index-only      write only index.html (no one-file preview)
+args = sys.argv[1:]
+def opt(name, has_value=True):
+    if name not in args:
+        return None
+    i = args.index(name); args.pop(i)
+    return args.pop(i) if has_value else True
+OPT_OUT, OPT_LINK, OPT_NOMEDIA, OPT_INDEX = opt("--out"), opt("--data-link"), opt("--no-media", False), opt("--index-only", False)
+if len(args) != 1:
     sys.exit(__doc__)
-slug = sys.argv[1].strip("/").split("/")[-1]
+slug = args[0].strip("/").split("/")[-1]
 CITY = ROOT / "cities" / slug
 cfg = json.loads((CITY / "config.json").read_text())
 places = json.loads((CITY / "places.json").read_text())
@@ -221,7 +233,7 @@ def place_html(r):
 order_all = sorted(records, key=lambda r: ({"yes": 0, "unverified": 1, "no": 2}[r["status"]], r["name"].lower()))
 n = {s: sum(r["status"] == s for r in records) for s in ("yes", "no", "unverified")}
 city = cfg["city"]
-title = look.get("title") or "Out Loud"
+title = look.get("title") or "Talkable"
 tagline = look.get("tagline") or "Some of us work by talking."
 lede = look.get("lede") or f"A map of places in {city} where you can talk to your AI agents without having to hide in a phone booth."
 list_label = look.get("list_label") or f"Overheard in {city}"
@@ -259,8 +271,8 @@ cssvars = (f'--paper:{hexok(look.get("paper"), "#fcf8ee")};--ink:{hexok(look.get
            + "".join(f'--t-{t}:{hexok(tones[t]["color"], TONE_DEFAULT[t]["color"])};' for t in TONES)
            + f'--tiles:{MAP_TONE.get(look.get("map_tone"), MAP_TONE["soft"])};')
 
-media = look.get("media") or {}
-OUT = ROOT / "mocks/stet_2026-12-14" / slug
+media = {} if OPT_NOMEDIA else (look.get("media") or {})
+OUT = pathlib.Path(OPT_OUT).resolve() if OPT_OUT else ROOT / "mocks/stet_2026-12-14" / slug
 OUT.mkdir(parents=True, exist_ok=True)
 DRAWN = (SRC / "banner.svg.html").read_text()
 def scene(preview):
@@ -314,7 +326,7 @@ if contact:
              + 'who reads the page you link before anything on the map changes.</p>')
 else:
     contact_js, reach = "null", ""
-rel = "../../../cities/" + slug
+rel = OPT_LINK or "../../../cities/" + slug
 parts = {
  "__LANG__": "en", "__TITLE__": E(title), "__LEDE__": E(lede), "__CSSVARS__": cssvars, "__CITY__": E(city), "__SLUG__": E(slug),
  "__TAGLINE__": E(tagline), "__LIST_LABEL__": E(list_label), "__NLIST__": str(len(listed)),
@@ -335,12 +347,12 @@ for ph in list(parts) + ["__SCENE__", "__LEAFLET_CSS__", "__LEAFLET_JS__", "__DA
 for k, v in parts.items():
     t = t.replace(k, v)
 t = t.replace("__LEAFLET_CSS__", (SRC / "vendor/leaflet.css").read_text())
-for name, preview in (("index.html", False), ("preview.html", True)):
+for name, preview in (("index.html", False),) + ((() if OPT_INDEX else (("preview.html", True),))):
     page = t.replace("__SCENE__", scene(preview)).replace("__DATA_JSON__", js).replace("__LEAFLET_JS__", (SRC / "vendor/leaflet.js").read_text())
     if preview:
         page = page.replace('<a href="index.html">', '<a href="index.html" data-preview="1">')
     (OUT / name).write_text(page)
-    print(f"built mocks/stet_2026-12-14/{slug}/{name}  ({len(page)//1024} KB; {len(records)} places, {n['yes']} pass; from {source})")
+    print(f"built {OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT}/{name}  ({len(page)//1024} KB; {len(records)} places, {n['yes']} pass; from {source})")
 for f in sorted(OUT.iterdir()):
     if f.suffix not in (".html",):
         print(f"  beside it: {f.name} ({f.stat().st_size//1024} KB)")

@@ -168,7 +168,7 @@ A city built from the claims of `places.json` (no `reasons.json`) has no voice f
 
 ```json
 "look": {
-  "title": "Out Loud", "tagline": "Some of us work by talking.",
+  "title": "Talkable", "tagline": "Some of us work by talking.",
   "lede": "A map of places in Valencia where you can talk to your AI agents without having to hide in a phone booth.",
   "list_label": "Overheard in Valencia",
   "paper": "#fcf8ee", "ink": "#1d2a24", "accent": "#b8432a",
@@ -182,7 +182,7 @@ A city built from the claims of `places.json` (no `reasons.json`) has no voice f
   (the tiles as they come). The places draw the same with any tone, and without tiles.
 - `tones` may set any of the four types' word and colour; missing ones keep the defaults above. Markers on `keep` use dark
   text (the default yellow is light); the others white.
-- Missing `title` → "Out Loud"; missing `tagline` and `lede` → the defaults above with the city's name; `list_label` → "Overheard in <city>".
+- Missing `title` → "Talkable" (the project's name, chosen by Jade on 2026-12-14); missing `tagline` and `lede` → the defaults above with the city's name; `list_label` → "Overheard in <city>".
 - The film's `credit` now sits in the footer.
 
 ### `config.json` → `"contact"`: how owners and visitors reach the keeper (optional; added 2026-12-14, 20:12)

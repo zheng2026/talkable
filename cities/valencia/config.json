@@ -29,7 +29,7 @@
   "web3forms_note": "Key of the form 'Longcut feedback' (Web3Forms account jadewzheng@proton.me), reused 2026-12-14; public by design: it only lets a page send to that inbox. A key of its own can replace it here."
  },
  "look": {
-  "title": "Out Loud",
+  "title": "Talkable",
   "tagline": "Some of us work by talking.",
   "lede": "A map of places in Valencia where you can talk to your AI agents without having to hide in a phone booth.",
   "list_label": "Overheard in Valencia",
