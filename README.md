@@ -41,6 +41,10 @@ format is in [cities/SCHEMA.md](cities/SCHEMA.md); `cities/_fixture-no-media/` i
 - `config.json` → `contact` (optional): lets owners and visitors send fixes from the page through Web3Forms. Use **your own**
   Web3Forms key and address, never another city's.
 
+## What changed
+
+See [CHANGELOG.md](CHANGELOG.md) (built from each city's `changelog.json`; the page shows it too).
+
 ## For agents
 
 The built page carries all its data as JSON (`<script type="application/json" id="city-data">`) and every place as plain HTML.

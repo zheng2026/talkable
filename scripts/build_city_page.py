@@ -285,6 +285,20 @@ edge = (f"{len(records)} places were read" + (f" on {date(read_dates[-1])}" if l
         f" ({nt['think']} think out loud, {nt['keep']} keep it down, {nt['outside']} take it outside) and {n['unverified']} could not be checked."
         f" The other {n['no']} gave no reason to talk; they are the small dots on the map."
         + (" The grey lines under the quotes are rough English translations." if any(c.get("quote_en") for r in records for c in r["reasons"].values()) else ""))
+# ---- what changed (optional cities/<city>/changelog.json), newest first ----
+cfile = CITY / "changelog.json"
+CHANGES = sorted((json.loads(cfile.read_text()).get("entries") or []) if cfile.exists() else [], key=lambda e: e["date"], reverse=True)
+def changes_html():
+    if not CHANGES:
+        return ""
+    KIND = {"data": ("data", "datos"), "site": ("page", "página")}
+    items = "".join(f'<li><time datetime="{E(e["date"])}">{bi(date(e["date"]), date_es(e["date"]))}</time> '
+                    f'<span class="ck">{bi(*KIND.get(e.get("kind"), ("", "")))}</span> {bi(E(e["en"]), E(e.get("es")) if e.get("es") else None)}</li>'
+                    for e in CHANGES)
+    last = CHANGES[0]["date"]
+    return (f'<p class="updated">{bi("Updated " + date(last), "Actualizado el " + date_es(last))} · '
+            f'<a href="#changes" class="whatchanged">{bi("What changed", "Qué ha cambiado")}</a></p>'
+            f'<details id="changes"><summary>{bi("What changed", "Qué ha cambiado")}</summary><ol class="changes">{items}</ol></details>')
 tw_es = lambda t: (tone_es.get(t) or tones[t]["word"]).lower()
 edge_es = (f"Se leyeron {len(records)} sitios" + (f" el {date_es(read_dates[-1])}" if len(read_dates) == 1 else "") + f". {n['yes']} dieron un motivo con sus propias palabras"
            f" ({nt['think']} {tw_es('think')}, {nt['keep']} {tw_es('keep')}, {nt['outside']} {tw_es('outside')}) y {n['unverified']} no se pudieron comprobar."
@@ -306,6 +320,7 @@ data = {
                     "or unstated; eur_with_vat is set for plus/incl; for unstated only eur_with_vat_if_not_included. quote, url, date_read "
                     "are the source. month = the cheapest monthly desk in the shared area for one person.") if PR else None,
  "vat": VAT if PR else None,
+ "changelog": CHANGES or None,
  "places": records,
 }
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -343,8 +358,13 @@ def scene(preview):
             shutil.copy2(CITY / f, OUT / pathlib.Path(f).name)
     if v:
         poster = f' poster="{E(pathlib.Path(pst).name)}"' if pst else ""
-        return (f'<figure class="scene"><video muted playsinline preload="auto"{poster} aria-label="{E(alt)}" tabindex="0" '
-                f'title="Play the scene again"><source src="{E(pathlib.Path(v).name)}" type="video/mp4"></video>{cap}</figure>')
+        # loops (2026-12-15: played once it looked like a still picture); a visible pause/play button, as moving content needs one
+        return (f'<figure class="scene"><video muted playsinline loop preload="auto"{poster} aria-label="{E(alt)}">'
+                f'<source src="{E(pathlib.Path(v).name)}" type="video/mp4"></video>'
+                '<button type="button" class="filmbtn" aria-label="Pause the film" data-state="playing">'
+                '<svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>'
+                '<svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6c0 .5.5.8.9.5l7-4.8a.6.6 0 0 0 0-1L5.9 2.7c-.4-.3-.9 0-.9.5z"/></svg>'
+                f'</button>{cap}</figure>')
     if pst:
         return f'<figure class="scene"><img src="{E(pathlib.Path(pst).name)}" alt="{E(alt)}">{cap}</figure>'
     return ""
@@ -390,6 +410,7 @@ parts = {
  "__CREDIT__": (bi(E(credit), E((ESL.get("media") or {}).get("credit")) if (ESL.get("media") or {}).get("credit") else None) + ". ") if credit else "", "__FONTS__": fonts_css,
  "__CONTACT_JS__": contact_js, "__REACH__": reach,
  "__TONES_JS__": json.dumps({t: {**tones[t], "word_es": tone_es[t] or tones[t]["word"]} for t in TONES}, ensure_ascii=False).replace("</", "<\\/"),
+ "__CHANGES__": changes_html(),
  "__ALLPLACES__": "".join(place_html(r) for r in order_all), "__NALL__": str(len(records)), "__EDGE__": bi(E(edge), E(edge_es)),
  "__PLACES_LINK__": f"{rel}/places.json", "__REASONS_LINK__": f"{rel}/reasons.json" if rmap else "",
  "__WORDS_JS__": json.dumps({"en": words, "es": words_es}, ensure_ascii=False).replace("</", "<\\/"),

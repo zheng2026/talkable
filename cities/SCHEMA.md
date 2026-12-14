@@ -254,3 +254,13 @@ address forces one (good for sharing). All the page's own words come in both lan
 Anything missing falls back to English. The quotes are never translated: they stay as the space wrote them, and in Spanish
 the rough English line under each quote is hidden. Valencia's file was translated by the builder and has not yet been checked
 by a native speaker.
+
+## `changelog.json` (optional; added 2026-12-15): what changed
+
+```json
+{"schema": "changelog/1", "entries": [{"date": "YYYY-MM-DD", "kind": "data", "en": "One line: what changed.", "es": "La misma línea en español."}]}
+```
+
+`kind`: `data` (the places, their claims or prices) or `site` (how the page works). The page shows "Updated <newest date> ·
+What changed" and the list, newest first. `python3 scripts/build_changelog.py` writes the repository's `CHANGELOG.md` from
+every city's file. Add an entry whenever a claim, a price or a place changes, so a visitor can see how old a fact is.

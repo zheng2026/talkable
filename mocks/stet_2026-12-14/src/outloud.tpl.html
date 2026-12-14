@@ -43,6 +43,12 @@ button{font:inherit;color:inherit}
 .scene{margin:0 -20px 0;position:relative}
 .scene video,.scene img{display:block;width:100%;height:140px;object-fit:cover;object-position:50% 38%;background:var(--line)}
 .scene video{cursor:pointer}
+.filmbtn{all:unset;box-sizing:border-box;position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--paper) 86%, transparent);color:var(--ink);
+  box-shadow:0 1px 5px rgba(30,20,0,.18)}
+.filmbtn svg{width:14px;height:14px;fill:currentColor}
+.filmbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filmbtn[data-state="playing"] .i-play,.filmbtn[data-state="paused"] .i-pause{display:none}
 .scene.drawn{background:color-mix(in srgb, var(--t-keep) 10%, var(--paper));border-bottom:1px solid var(--line)}
 .scene.drawn svg{display:block;width:100%;height:140px}
 header.top{padding:18px 0 0}
@@ -137,6 +143,15 @@ blockquote{margin:0;font:italic 400 19px/1.4 var(--serif);color:var(--ink)}
 .edge{color:var(--soft);font-size:14px;margin:16px 0 0;max-width:34em}
 .help{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
 #suggWrap .count{color:var(--soft);font-size:14px;margin:14px 0 0}
+.updated{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+.updated a{color:var(--soft)}
+#changes{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
+#changes summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0}
+.changes{list-style:none;margin:0;padding:0}
+.changes li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.changes time{font-weight:600;margin-right:6px}
+.ck{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);
+  border:1px solid var(--line);border-radius:10px;padding:3px 7px;margin-right:6px;vertical-align:1px}
 #all-places{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
 #all-places summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0}
 #all-places ol{list-style:none;padding:0;margin:0}
@@ -222,6 +237,7 @@ dialog .row2{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
   <div id="suggWrap"></div>
   __REACH__
   <p class="edge">__EDGE__</p>
+  __CHANGES__
   <div class="help"><button type="button" class="linkbtn" id="addBtn"><span class="l-en">Add a place</span><span class="l-es" lang="es">Añadir un sitio</span></button><button type="button" class="linkbtn" id="notesBtn">Your notes (0)</button></div>
   <section id="all-places" aria-label="Every place that was read">
     <details><summary><span class="l-en">All __NALL__ places that were read, with every answer</span><span class="l-es" lang="es">Los __NALL__ sitios leídos, con todas las respuestas</span></summary><ol>__ALLPLACES__</ol></details>
@@ -258,14 +274,22 @@ const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 document.querySelectorAll("[data-if]").forEach(el => { if (!el.dataset.if) el.remove(); });
 const wide = () => matchMedia("(min-width:760px)").matches;
 
-// ---------- the scene: plays once, muted, then holds its last frame; reduced motion keeps the still ----------
+// ---------- the scene: plays on a loop, muted, with a pause/play button; reduced motion starts paused on the still ----------
 const vid = document.querySelector(".scene video");
+const filmBtn = document.querySelector(".filmbtn");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function filmState(){
+  if (!filmBtn) return;
+  const playing = !vid.paused;
+  filmBtn.dataset.state = playing ? "playing" : "paused";
+  filmBtn.setAttribute("aria-label", playing ? T("Pause the film", "Pausar la película") : T("Play the film", "Reproducir la película"));
+}
 if (vid){
-  if (!still) vid.play().catch(() => {});
-  const again = () => { if (still) return; vid.currentTime = 0; vid.play().catch(() => {}); };
-  vid.addEventListener("click", again);
-  vid.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); again(); } });
+  vid.addEventListener("play", filmState); vid.addEventListener("pause", filmState);
+  const toggleFilm = () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); };
+  vid.addEventListener("click", toggleFilm);
+  if (filmBtn) filmBtn.addEventListener("click", toggleFilm);
+  if (!still) vid.play().catch(filmState); else filmState();   // a browser that blocks autoplay leaves the play button showing
 }
 
 // ---------- map ----------
@@ -354,6 +378,7 @@ document.getElementById("zin").addEventListener("click", () => map.zoomIn());
 document.getElementById("zout").addEventListener("click", () => map.zoomOut());
 document.getElementById("zall").addEventListener("click", () => { if (sel) open(sel, false); else goHome(true); });
 document.addEventListener("click", e => { if (e.target.closest('a[href^="#place-"]')) document.querySelector("#all-places details").open = true; });
+document.addEventListener("click", e => { if (e.target.closest(".whatchanged")){ const d = document.getElementById("changes"); if (d) d.open = true; } });
 
 // ---------- notes from owners and visitors (kept in this browser only; exported as a file for the map keeper) ----------
 const NKEY = `talkmap-notes-${SLUG}-v1`;
@@ -573,7 +598,7 @@ function applyLang(save){
   lab(".chips", "Show places by how you may talk there", "Ver sitios según cómo se puede hablar");
   lab("#map", `Map of ${DATA.city.city}`, `Mapa de ${DATA.city.city}`);
   lab("#all-places", "Every place that was read", "Todos los sitios leídos");
-  if (vid){ vid.setAttribute("aria-label", ALT[l] || ALT.en); vid.title = T("Play the scene again", "Volver a ver la escena"); }
+  if (vid){ vid.setAttribute("aria-label", ALT[l] || ALT.en); filmState(); }
   const img = document.querySelector(".scene img"); if (img && ALT[l]) img.alt = ALT[l];
   refresh(); applyFilter(); map.closePopup();
 }

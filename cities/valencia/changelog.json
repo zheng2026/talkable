@@ -1,0 +1,48 @@
+{
+ "schema": "changelog/1",
+ "about": "What changed on the Valencia map, newest last in this file (the page shows newest first). kind: data = the places, their claims or prices; site = how the page works. One line per change, in English and Spanish.",
+ "entries": [
+  {
+   "date": "2026-11-10",
+   "kind": "data",
+   "en": "First list: 52 co-working spaces in the municipality of València, each with its claims read from its own pages.",
+   "es": "Primera lista: 52 coworkings del municipio de València, cada uno con sus datos leídos de sus propias páginas."
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "data",
+   "en": "Every place re-read for the three reasons to talk (a talk rule, its own café, a terrace): 17 gave a reason in their own words, 21 gave none, 14 could not be checked.",
+   "es": "Se volvieron a leer todos los sitios buscando los tres motivos para hablar (una norma, cafetería propia, terraza): 17 dieron un motivo con sus propias palabras, 21 ninguno y 14 no se pudieron comprobar."
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "data",
+   "en": "Talk rules that ask for a low voice are now marked Keep it down (Vortex Centro, Vortex Ciencias, Llum), from the rules' own words.",
+   "es": "Las normas que piden hablar bajo aparecen ahora como En voz baja (Vortex Centro, Vortex Ciencias, Llum), según sus propias palabras."
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "data",
+   "en": "Prices read from the 31 listed places' own sites: 24 prices for 15 places, shown with 21 % IVA where the page says “+ IVA”. 16 places publish no price; the page says why.",
+   "es": "Precios leídos en las webs de los 31 sitios de la lista: 24 precios de 15 sitios, con el 21 % de IVA cuando la página dice “+ IVA”. 16 sitios no publican precios; la página dice por qué."
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "site",
+   "en": "Owners and visitors can send a correction, an owner note or a new place from the page; nothing changes until its source page has been read.",
+   "es": "Quien gestiona un espacio, o cualquier visita, puede enviar una corrección, una nota o un sitio nuevo desde la página; nada cambia hasta leer la página de origen."
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "site",
+   "en": "The page is in English and Spanish: it follows your browser, and the EN / ES switch remembers your choice.",
+   "es": "La página está en inglés y en español: sigue el idioma de tu navegador, y el selector EN / ES recuerda tu elección."
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "site",
+   "en": "The film at the top now plays on a loop, with a pause button (it used to play once and stop, so it looked like a still picture). With reduced motion it starts paused.",
+   "es": "La película de arriba ahora se reproduce en bucle, con un botón de pausa (antes se reproducía una vez y se paraba, y parecía una imagen fija). Con movimiento reducido empieza en pausa."
+  }
+ ]
+}

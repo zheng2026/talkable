@@ -260,6 +260,32 @@ def check_prices(folder, place_ids):
     return n
 
 
+def check_changelog(folder):
+    f = folder / "changelog.json"
+    if not f.exists():
+        return None
+    w = "changelog.json"
+    try:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError as e:
+        err(w, f"not valid JSON: {e}")
+        return None
+    if not isinstance(doc, dict) or doc.get("schema") != "changelog/1" or not isinstance(doc.get("entries"), list):
+        err(w, "must be an object with schema 'changelog/1' and an 'entries' list")
+        return None
+    for i, e in enumerate(doc["entries"]):
+        ew = f"{w} entries[{i}]"
+        if not isinstance(e, dict):
+            err(ew, "must be an object"); continue
+        if not (isinstance(e.get("date"), str) and DATE.match(e["date"])):
+            err(ew, "'date' must be YYYY-MM-DD")
+        if e.get("kind") not in ("data", "site"):
+            err(ew, "'kind' must be data or site")
+        if not str(e.get("en", "")).strip():
+            err(ew, "'en' must say what changed")
+    return len(doc["entries"])
+
+
 def check_i18n(folder, place_ids):
     f = folder / "i18n" / "es.json"
     if not f.exists():
@@ -360,6 +386,7 @@ def main():
     passing = check_reasons(folder, {p.get("id") for p in places if isinstance(p, dict)})
     nprices = check_prices(folder, {p.get("id") for p in places if isinstance(p, dict)})
     nes = check_i18n(folder, {p.get("id") for p in places if isinstance(p, dict)})
+    nch = check_changelog(folder)
     if "-q" not in sys.argv:
         for line in warnings:
             print(line)
@@ -370,6 +397,8 @@ def main():
         extra += f", prices.json: {nprices} prices"
     if nes is not None:
         extra += f", i18n/es.json: {nes} notes"
+    if nch is not None:
+        extra += f", changelog.json: {nch} entries"
     print(f"{folder}: {len(places)} places, {len(errors)} errors, {len(warnings)} warnings{extra}")
     if errors:
         print("FAIL")
