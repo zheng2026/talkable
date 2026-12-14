@@ -53,5 +53,9 @@ that shows it. Nothing changes on the map until that page has been read.
 
 ## Credits and licences
 
-Map data © OpenStreetMap contributors. Leaflet (BSD-2-Clause). Fonts: Source Serif 4 and DM Sans (SIL Open Font License, files
-and licences in `mocks/stet_2026-12-14/src/fonts/`). A licence for this repository's own code and data has not been chosen yet.
+- **Code** (scripts, page templates): MIT, see [LICENSE](LICENSE).
+- **Data** (`cities/`, the verification records and their evidence): CC BY 4.0, see [LICENSE-DATA.md](LICENSE-DATA.md).
+  Credit: "Talkable, by Jade Zheng and contributors".
+- Not ours: the spaces' quoted words (theirs, quoted as evidence), map data © OpenStreetMap contributors (ODbL), Leaflet
+  (BSD-2-Clause), fonts Source Serif 4 and DM Sans (SIL Open Font License, in `mocks/stet_2026-12-14/src/fonts/`).
+- Valencia's painted film is the maintainer's artwork; it is not in this repository and not covered by these licences.
