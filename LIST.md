@@ -1,0 +1,62 @@
+# Talk-friendly co-working spaces: Valencia
+
+Data: `cities/valencia/places.json`, read 2026-11-10 and the evening before. Sorted best fit first. ✓ yes, ✗ no, ? unknown (nobody has checked yet: see `OUTREACH.md`). Every ✓ and ✗ has a source in the JSON.
+
+**52 places · 15 with at least one ✓ · 51 with at least one ? · 1 not operating.** Line drawn: Municipality of València only (its 19 districts, from Ciutat Vella to Poblats Marítims). Paterna, Alboraia, Burjassot, Mislata and other towns of the metro area are left out. Laptop-friendly cafés that do not sell co-working are left out.
+
+| # | Place | Barrio | Terrace | Own café | Talk space | Talk policy | Day pass | Why |
+|---|---|---|:-:|:-:|:-:|:-:|---|---|
+| 1 | [Vortex Centro](https://vortexcoworking.es/vortex-centro/) | El Pla del Remei | ✓ | ? | ✓ | ✓ | Pase diario 25 € + IVA (días laborables… | Yes: terrace, place to talk (not a booth), quiet talking allowed at desks. Quiet talking allowed at desks: "En zonas de trabajo compartidas pueden atenderse llamadas puntuales y cortas en tono de voz de biblioteca"; long or frequent calls go to booths ([source](https://vortexcoworking.es/)) |
+| 2 | [Vortex Ciencias](https://vortexcoworking.es/vortex-ciencias/) | Aiora | ✓ | ? | ✓ | ✓ | Day Pass 25 € + IVA (call booths NOT in… | Yes: terrace, place to talk (not a booth), quiet talking allowed at desks. Quiet talking allowed at desks: "En zonas de trabajo compartidas pueden atenderse llamadas puntuales y cortas en tono de voz de biblioteca" ([source](https://vortexcoworking.es/)) |
+| 3 | [Wayco Cabanyal](https://wayco.es/coworking-en-valencia/cabanyal/) | El Cabanyal-El Canyamelar | ✓ | ✓ | ✓ | ? | Pase de día 30 € + IVA (8-18h); Pase Te… | Yes: terrace, own café, place to talk (not a booth). Place to talk (not a booth): Enorme patio interior + dos terrazas + cafetería Café de CO; un "PASE TERRAZA" se vende para trabajar en la terraza. Salas de reunión son reservables (aparte). ([source](https://wayco.es/coworking-en-valencia/cabanyal/)) |
+| 4 | [Wayco Ruzafa](https://wayco.es/coworking-en-valencia/ruzafa/) | Russafa | ✓ | ✓ | ✓ | ? | Day pass 30 € + IVA (9-20h); café pass… | Yes: terrace, own café, place to talk (not a booth). Place to talk (not a booth): Café de CO café area (café pass sold to non-members) plus sunny interior patio; booths are separate ("Cabinas individuales para videollamadas", 1-2 h/día by plan) ([source](https://wayco.es/coworking-en-valencia/ruzafa/)) |
+| 5 | [Coworking Patraix](https://coworkingpatraix.com/) | Patraix | ✓ | ✓ | ✓ | ? | not published | Yes: terrace, own café, place to talk (not a booth). Place to talk (not a booth): Cafetería section: "Un refugio urbano ... invitan a relajarse"; "áreas de descanso" - talk use not explicitly stated ([source](https://coworkingpatraix.com/)) |
+| 6 | [Garage Coworking (Club House)](https://coworking-valencia.com/) | El Carme | ✓ | ? | ✓ | ? | No day-pass price on site; visitor with… | Yes: terrace, place to talk (not a booth). Place to talk (not a booth): "a chill-out area" and relaxation areas; meeting rooms for calls are free only for fixed-desk members. ([source](https://coworking-valencia.com/en/)) |
+| 7 | [Wayco Abastos](https://wayco.es/coworking-en-valencia/abastos/) | Arrancapins | ? | ✓ | ✓ | ? | Day pass 25 € + IVA (8-20h, incl. 1 h/d… | Yes: own café, place to talk (not a booth). Place to talk (not a booth): Café de CO described as corner "para el relax y la conversación"; "autoservicio de café ilimitado en su singular zona de relax" ([source](https://wayco.es/coworking-en-valencia/abastos/)) |
+| 8 | [Aticco Colón](https://aticco.com/aticco-colon/) | Sant Francesc | ✓ | ✗ | ✓ | ? | Day Pass 35 € + IVA | Yes: terrace, place to talk (not a booth). Place to talk (not a booth): "LOUNGE" listed among included services (plus "Cabinas para Llamadas"). ([source](https://aticco.com/aticco-colon/)) No: own café. |
+| 9 | [FIZZ HUB](https://fizzhub.es/) | Russafa | ✓ | ✗ | ✓ | ? | not published | Yes: terrace, place to talk (not a booth). Place to talk (not a booth): "zonas de ocio y descanso" for "agradables tertulias" plus outdoor patio with tables "para reuniones o cafés" ([source](https://fizzhub.es/)) No: own café. |
+| 10 | [Be Jumping Coworking](https://www.bejumping.com/) | Benicalap | ? | ✗ | ✓ | ? | No day-pass price; weekly pack 60 € + I… | Yes: place to talk (not a booth). Place to talk (not a booth): "Área chill y comedor"; gallery also shows a "Call Room" (not described). ([source](https://www.bejumping.com/)) No: own café. |
+| 11 | [Cowork Monteolivete](https://www.google.com/maps?cid=855986230133664930) | Montolivet | ? | ✗ | ✓ | ? | not published | Yes: place to talk (not a booth). Place to talk (not a booth): "Relax area with sofas, free coffee, teas" (Google review 2025-04-29); talk use not stated ([source](https://www.google.com/maps?cid=855986230133664930)) No: own café. |
+| 12 | [1Punto6 Coworking](https://1punto6.com/) | El Mercat | ✓ | ✗ | ? | ? | Pase Diario desde 40 € | Yes: terrace. Terrace: "Patio privado" listed among included services. ([source](https://1punto6.com/)) No: own café. |
+| 13 | [Coworking Valencia en Primado Reig / Mundo Sostenible](http://www.mundosostenible.es/) | Benimaclet | ✓ | ✗ | ? | ? | not published | Yes: terrace. Terrace: Testimonial on own site about the Primado location: "Nos encanta la terraza" (customer quote, not a spec) ([source](http://www.mundosostenible.es/)) No: own café. |
+| 14 | [TALLAT Workspace](http://tallat.coffee/workspace) | El Cabanyal-El Canyamelar | ? | ✓ | ? | ? | not published | Yes: own café. Own café: "Coffee is good from cafe Barraca 41 (who runs the space)" - Google review 2025-11-21 ([source](https://www.google.com/maps?cid=2479787879182793086)) Operating status not confirmed. |
+| 15 | [Nomadom Cospaces - Paseo de Ruzafa](https://nomadom.es/) | Sant Francesc | ✓ | ✗ | ? | ? | Coworking desde 7 € al día (general, no… | Yes: terrace. Terrace: "they have a nice terrace area" (Google review 2025-05-13) ([source](https://www.google.com/maps?cid=9319933512271598064)) No: own café. |
+| 16 | [Cowork Up! Benicalap](http://co-workup.com/) | Benicalap | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 17 | [Coworking Baleares](http://coworkingbaleares.com/) | Penya-roja | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 18 | [Inizia Centro de Negocios y Coworking](http://www.iniziacn.es/) | Ciutat Jardí | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 19 | [L'Esbarzer de la Saïdia](https://www.instagram.com/l_esbarzer_de_la_saidia/) | Marxalenes | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 20 | [MERKATO Hub](https://merkatohub.com/) | Russafa | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 21 | [Regus Plaza del Ayuntamiento](https://www.regus.com/es/es/3509) | Sant Francesc | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 22 | [Simple Work Coworking](https://www.simplework.es/) | La Roqueta | ? | ? | ? | ? | Coworking desde 25 € al día | Nothing established yet: all four are unknown. |
+| 23 | [Success Coworking](https://www.successcoworking.es/) | La Petxina | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 24 | [Vital Coworking](https://coworkingvital.com/) | Arrancapins | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 25 | [Vivarium Coliving & Coworking](https://www.vivariumcoliving.com/) | Russafa | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. |
+| 26 | [COWORKING MALVARROSA](https://www.google.com/maps?cid=4967485055935239210) | La Malva-rosa | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 27 | [Coworking Río Turia](https://www.google.com/maps?cid=8187543803468903549) | Marxalenes | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 28 | [Coworking Valencia (Maestro Gozalbo)](http://www.coworkingvalencia.com/) | Gran Via | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 29 | [Coworking Valencia Nord](https://www.google.com/maps?cid=16568570612628285317) | Torrefiel | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 30 | [Espacio Bica Ruzafa Coworking](http://www.espaciobica.es/) | Russafa | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 31 | [La Red](https://lared-coworking.figma.site/) | Torrefiel | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 32 | [Regus Valencia (Corts Valencianes)](https://www.regus.com/es/es/923) | Benicalap | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 33 | [Time Flies - Coworking](https://timeflies.es/) | El Cabanyal-El Canyamelar | ? | ? | ? | ? | not published | Nothing established yet: all four are unknown. Operating status not confirmed. |
+| 34 | [Centro Coworking Valencia (Gran Vía)](https://centrocoworking.com/) | Gran Via | ? | ✗ | ? | ? | not published | No: own café. |
+| 35 | [Cowork Inside](https://coworkinside.com/) | Sant Francesc | ? | ✗ | ? | ? | not published | No: own café. |
+| 36 | [Cowork Ruzafa](http://www.coworkruzafa.com/) | Russafa | ? | ✗ | ? | ? | not published | No: own café. |
+| 37 | [Cowork Up Ruzafa](https://co-workup.com/) | Russafa | ? | ✗ | ? | ? | Day pass 22 € + IVA (full day) | No: own café. |
+| 38 | [Cowork Up! Puerta del Mar](https://co-workup.com/spaces/puerta-del-mar) | La Xerea | ? | ✗ | ? | ? | Day pass 22 €/day + 21% IVA | No: own café. |
+| 39 | [Coworking Tamborí](http://www.tamboricowork.com/) | La Petxina | ? | ✗ | ? | ? | Día completo 30 €; medio día 25 € | No: own café. |
+| 40 | [Edom Coworking](https://www.edomcoworking.es/) | La Vega Baixa | ? | ✗ | ? | ? | not published | No: own café. |
+| 41 | [Espai Groc Coworking](https://espaigroc.es/) | Benimaclet | ? | ✗ | ? | ? | not published | No: own café. |
+| 42 | [ExpresHub Coworking](https://www.coworking-valencia.pro/) | Aiora | ? | ✗ | ? | ? | Hot desk for 1 day 25 € | No: own café. |
+| 43 | [INNgenio Coworking](https://www.inngeniocoworking.com/) | Benimaclet | ? | ✗ | ? | ? | not published | No: own café. |
+| 44 | [Llum Coworking](https://www.llumcoworking.com/) | Pla del Remei | ? | ✗ | ? | ? | Day pass 25 € + IVA (Mon–Thu 9:00–18:00) | No: own café. |
+| 45 | [Mosaico Coworking](https://www.mosaicovalencia.com/) | Sant Francesc | ? | ✗ | ? | ? | PASS DAY hot-desk 16 €/day + IVA | No: own café. |
+| 46 | [Multiprecio Coworking](https://multiprecio.org/) | Benimaclet | ? | ✗ | ? | ? | Multipuma flexible desk 19 € / día + IVA | No: own café. |
+| 47 | [NIU's Office Maritim Coworking](https://officemaritim.com/) | Aiora | ? | ✗ | ? | ? | €15 / day, first day free, + 21% IVA | No: own café. |
+| 48 | [Red Coworking Valencia](https://redcoworkingvalencia.com/) | Arrancapins | ? | ✗ | ? | ? | Day pass 20 € + IVA (full day) | No: own café. |
+| 49 | [UIWORK Coworking (UI Formación)](https://uiformacion.com/coworking-valencia) | Benimaclet | ? | ✗ | ? | ? | Bono de 1 día 20 € + IVA (L-V 9-20h) | No: own café. |
+| 50 | [Young Workspaces Cabanyal](https://youngworkspaces.com/es/ubicaciones/valencia-cabanyal/) | El Cabanyal-El Canyamelar | ? | ✗ | ? | ? | Day pass from €22 per day | No: own café. |
+| 51 | [The Workshop. Coworking Campanar](https://www.coworkingcampanar.com/) | Campanar | ? | ✗ | ? | ? | Pase Diario 16 € + IVA (9:00–20:00, max… | No: own café. Operating status not confirmed. |
+| 52 | [Memento Coworking & Studios](https://coworking.memento.eco/) | El Grau | ? | ✗ | ? | ? | not published | Not operating: not open yet: opens March 2027 ("prevista el 1 de marzo de 2027") |
+
+Columns: **Terrace** = terrace, patio or rooftop people working there can use. **Own café** = a café inside or run by the space (a coffee machine does not count). **Talk space** = somewhere to talk that is not a phone booth and costs nothing extra. **Talk policy** = a stated rule that quiet talking at the desks is allowed (✗ = a stated silent rule).

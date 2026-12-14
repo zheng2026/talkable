@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- policy: a voice, two soft arcs leaving a mouth-sized dot -->
+  <symbol id="g-policy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><path class="d" d="M10.5 8.2a5.5 5.5 0 0 1 0 7.6"/><path class="d" d="M14.6 5.2a9.6 9.6 0 0 1 0 13.6"/></g></symbol>
+  <!-- cafe: a cup with steam -->
+  <symbol id="g-cafe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 13h11v2.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15.5z"/><path d="M16 14.2h1.4a2 2 0 0 1 0 4H15.6"/>
+    <path class="d" d="M9 10c-1.2-1.4 1.2-2.4 0-4"/><path class="d" d="M12.6 10c-1.2-1.4 1.2-2.4 0-4"/></g></symbol>
+  <!-- terrace: a roof rail under open sky, one bird -->
+  <symbol id="g-terrace" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 14.5h18M3 20h18M6 14.5V20M10 14.5V20M14 14.5V20M18 14.5V20"/><path class="d" d="M8 7.5q2.2-2.4 4.4 0q2.2-2.4 4.4 0"/></g></symbol>
+</svg>

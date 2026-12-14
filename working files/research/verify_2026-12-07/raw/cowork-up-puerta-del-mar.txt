@@ -1,0 +1,7 @@
+   (subpage failed https://co-workup.com/spaces/${w ?: InvalidURL)
+== https://co-workup.com/spaces/puerta-del-mar  (39 chars text)  [thin page: likely built by JavaScript]
+== https://co-workup.com/spaces/ruzafa  (39 chars text)  [thin page: likely built by JavaScript]
+== https://co-workup.com/about  (39 chars text)  [thin page: likely built by JavaScript]
+== https://co-workup.com/spaces/${s.slug}  (39 chars text)  [thin page: likely built by JavaScript]
+== https://co-workup.com/spaces/${s.maps}  (39 chars text)  [thin page: likely built by JavaScript]
+== https://co-workup.com/spaces/${other.slug}  (39 chars text)  [thin page: likely built by JavaScript]

@@ -1,0 +1,976 @@
+{
+ "schema": "reasons/1",
+ "question": "Can you talk out loud while you work there, because the space (1) states a rule that calls or talk at the desks are fine, (2) has a terrace, or (3) has its own café?",
+ "rules": {
+  "policy": "a stated rule that quiet calls or talk at the desks are allowed (call booths alone are not)",
+  "terrace": "a terrace, patio, rooftop or garden members can use (a park nearby is not)",
+  "cafe": "a café inside or run by the space (a free coffee machine or kitchen is not)"
+ },
+ "status_meaning": {
+  "yes": "at least one reason is yes, with a quote and its page",
+  "no": "the pages were read and give no reason",
+  "unverified": "the pages could not be read, or they disagree"
+ },
+ "value_meaning": {
+  "yes": "the page says so (quote and url given)",
+  "no": "the page says the opposite",
+  "not_found": "the pages were read and say nothing",
+  "unclear": "the pages disagree"
+ },
+ "voice_meaning": "on a policy reason only: 'low' when the rule's own quote limits the voice; voice_words are those words of the quote. No field = the quote sets no limit.",
+ "checked": "2026-12-07",
+ "record": "VERIFICATION_2026-12-07.md (project root)",
+ "places": [
+  {
+   "id": "vortex-centro",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "yes",
+     "quote": "En zonas de trabajo compartidas pueden atenderse llamadas puntuales y cortas en tono de voz de biblioteca",
+     "url": "https://vortexcoworking.es/preguntas-frecuentes/",
+     "quote_en": "In the shared work areas you may take short, occasional calls in a library voice.",
+     "voice": "low",
+     "voice_words": "en tono de voz de biblioteca"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "la terracita al sol con efecto hipnotizante",
+     "url": "https://vortexcoworking.es/coworking-valencia-centro/",
+     "quote_en": "the little terrace in the sun, with a hypnotic effect"
+    }
+   },
+   "note": "talk rule on the shared FAQ of both Vortex sites; long calls go to booths"
+  },
+  {
+   "id": "vortex-ciencias",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "yes",
+     "quote": "En zonas de trabajo compartidas pueden atenderse llamadas puntuales y cortas en tono de voz de biblioteca",
+     "url": "https://vortexcoworking.es/preguntas-frecuentes/",
+     "quote_en": "In the shared work areas you may take short, occasional calls in a library voice.",
+     "voice": "low",
+     "voice_words": "en tono de voz de biblioteca"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "el fabuloso patio donde hacer la fotosíntesis del día",
+     "url": "https://vortexcoworking.es/vortex-ciencias/",
+     "quote_en": "the fabulous patio where you do your daily photosynthesis"
+    }
+   },
+   "note": "talk rule on the shared FAQ of both Vortex sites; the nearby Jardín de Ayora park is not counted"
+  },
+  {
+   "id": "wayco-cabanyal",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "yes",
+     "quote": "Cafetería propia con terraza en ático, Café de CO",
+     "url": "https://wayco.es/coworking-en-valencia/cabanyal/",
+     "quote_en": "Its own café with a rooftop terrace, Café de CO"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Cafetería propia con terraza en ático, Café de CO",
+     "url": "https://wayco.es/coworking-en-valencia/cabanyal/",
+     "quote_en": "Its own café with a rooftop terrace, Café de CO"
+    }
+   },
+   "note": "No talk rule found; only video-call booths. Terrace pass 10,50 EUR."
+  },
+  {
+   "id": "wayco-ruzafa",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "yes",
+     "quote": "Cafetería propia, Café de CO",
+     "url": "https://wayco.es/coworking-en-valencia/ruzafa/",
+     "quote_en": "Its own café, Café de CO"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Soleado patio interior",
+     "url": "https://wayco.es/coworking-en-valencia/ruzafa/",
+     "quote_en": "A sunny inner patio"
+    }
+   },
+   "note": "'espacios tranquilos' mentioned, no rule on talking."
+  },
+  {
+   "id": "coworking-patraix",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "yes",
+     "quote": "Cafetería del coworking anexa",
+     "url": "https://coworkingpatraix.com/servicios/",
+     "quote_en": "The co-working's own café, attached to it"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "terrace only in a Google review; not re-opened (Google consent wall)"
+  },
+  {
+   "id": "garage-coworking-club-house",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "no"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "En la azotea de Offices hay una terraza de más de 120 m² con vistas al Barrio del Carmen",
+     "url": "https://coworking-valencia.com/",
+     "quote_en": "On the roof of Offices there is a terrace of more than 120 m² looking over the Carmen quarter."
+    }
+   },
+   "note": "talk rule is 'no': calls go to booths or the chill-out zone"
+  },
+  {
+   "id": "aticco-colon",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Nuestro coworking en Valencia Centro cuenta con una espectacular terraza con vistas a la ciudad",
+     "url": "https://aticco.com/aticco-colon/",
+     "quote_en": "Our co-working in central Valencia has a spectacular terrace with views over the city."
+    }
+   },
+   "note": "Call booths only."
+  },
+  {
+   "id": "fizz-hub",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Patio o terraza exterior",
+     "url": "https://fizzhub.es/",
+     "quote_en": "Patio or outdoor terrace"
+    }
+   },
+   "note": "Terrace has tables 'para reuniones o cafés'. Kitchen with cafetera only."
+  },
+  {
+   "id": "1punto6-coworking",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "coffee corner, patio privado y recepción",
+     "url": "https://1punto6.com/",
+     "quote_en": "coffee corner, private patio and reception"
+    }
+   },
+   "note": "Private offices business centre; 'patio privado' listed as included service."
+  },
+  {
+   "id": "mundo-sostenible-primado-reig",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Terraza 35m2 con mesa y sofás",
+     "url": "http://www.mundosostenible.es/espacio.php?s=coworking",
+     "quote_en": "A 35 m² terrace with a table and sofas"
+    }
+   },
+   "note": "page gives the address Avinguda del Primat Reig, 118 (checked)"
+  },
+  {
+   "id": "vital-coworking",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Zona de descanso, con terraza",
+     "url": "https://vitalcoworking.com/",
+     "quote_en": "A rest area, with a terrace"
+    }
+   },
+   "note": "a space for health professionals"
+  },
+  {
+   "id": "vivarium",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "while taking a little sun on one of the terraces",
+     "url": "https://www.vivariumcoliving.com/"
+    }
+   },
+   "note": "a coliving; whether outsiders can work there was not checked"
+  },
+  {
+   "id": "coworking-valencia-gozalbo",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Dos patios interiores le confieren amplitud y calidez.",
+     "url": "https://coworkingvalencia.com/coworkingespacios-y-servicios/",
+     "quote_en": "Two inner patios give it space and warmth."
+    }
+   },
+   "note": "operating unknown (newest Google review 2025-07); the patios may be light wells"
+  },
+  {
+   "id": "centro-coworking-valencia",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Patio Un rincón al aire libre para una pausa o un café.",
+     "url": "https://centrocoworking.com/centros/cirilo-amoros",
+     "quote_en": "Patio. An open-air corner for a break or a coffee."
+    }
+   },
+   "note": "patio at the Cirilo Amorós centre; offices and meeting rooms, no open desks"
+  },
+  {
+   "id": "edom-coworking",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "yes",
+     "quote": "Bar & outdoor terrace",
+     "url": "https://www.edomcoworking.es/"
+    }
+   },
+   "note": "also lists a 'Bar'; not called a café, so café left not found"
+  },
+  {
+   "id": "llum-coworking",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "yes",
+     "quote": "Lo único que pedimos es mantener un tono de voz normal, no muy alto y no hablar caminando por los pasillos.",
+     "url": "https://llumcoworking.com/puestos-fijos-coworking-valencia/",
+     "quote_en": "All we ask is a normal tone of voice, not too loud, and no talking while walking in the corridors.",
+     "voice": "low",
+     "voice_words": "mantener un tono de voz normal, no muy alto"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "FAQ explicitly allows phone talk in open space at normal voice; booth also exists; free coffee only."
+  },
+  {
+   "id": "mosaico-coworking",
+   "status": "yes",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "yes",
+     "quote": "Sí, las llamadas de teléfono forman parte del día a día de los coworkers",
+     "url": "https://www.mosaicovalencia.com/",
+     "quote_en": "Yes, phone calls are part of every coworker's day."
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "FAQ: calls normal, two meeting rooms if planned; no terrace/cafe."
+  },
+  {
+   "id": "wayco-abastos",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "unclear"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "own pages disagree on the café (self-service coffee vs a café pass); also a 'rincón para la conversación'"
+  },
+  {
+   "id": "cowork-monteolivete",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "no website"
+  },
+  {
+   "id": "tallat-workspace",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "own page /workspace is 404 three times; café only in a Google review"
+  },
+  {
+   "id": "nomadom-paseo-ruzafa",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "terrace only in a Google review (2025); Google Maps refused (consent wall), own site says nothing"
+  },
+  {
+   "id": "lesbarzer-de-la-saidia",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Instagram only, not readable without login"
+  },
+  {
+   "id": "merkato-hub",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "a 70 m² room called 'Cafetería' with specialty coffee; a sale is not stated"
+  },
+  {
+   "id": "regus-plaza-del-ayuntamiento",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "page empty even in Chrome (three tries)"
+  },
+  {
+   "id": "success-coworking",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "domain is an unconnected Wix site (three tries)"
+  },
+  {
+   "id": "coworking-malvarrosa",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "no website"
+  },
+  {
+   "id": "coworking-rio-turia",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "no website"
+  },
+  {
+   "id": "coworking-valencia-nord",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "no website"
+  },
+  {
+   "id": "espacio-bica-ruzafa",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "domain does not resolve (three tries)"
+  },
+  {
+   "id": "regus-valencia-corts-valencianes",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "blocked by a bot wall (three tries)"
+  },
+  {
+   "id": "cowork-inside",
+   "status": "unverified",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "a stated conversation corner, not a rule for the desks: does a talk corner count?"
+  },
+  {
+   "id": "be-jumping",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "'Zona Chill Cafe' is a gallery label (chill area); park is a view, not a terrace."
+  },
+  {
+   "id": "cowork-up-benicalap",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "own site lists only Ruzafa and Puerta del Mar"
+  },
+  {
+   "id": "coworking-baleares",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Single-page site read by Chrome: desks, prices only."
+  },
+  {
+   "id": "inizia-centro-negocios",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "'área de cafetería y descanso' for informal meetings is an area, no sale stated."
+  },
+  {
+   "id": "simple-work",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "no"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "'espacio compartido tranquilo, pensado para concentrarse' is vibe, not a rule."
+  },
+  {
+   "id": "la-red-coworking",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Invitation-only artist studio (Torrefiel); no talk/terrace/cafe wording; 'Quiet desks' is not a policy."
+  },
+  {
+   "id": "time-flies-cabanyal",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "an English academy for children, not a co-working"
+  },
+  {
+   "id": "cowork-ruzafa",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Only 'Cocina & Café' kitchen amenity; meeting rooms for calls; no terrace/policy."
+  },
+  {
+   "id": "cowork-up-ruzafa",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Phone booths, specialty coffee machine and kitchen only; no terrace; no talk policy."
+  },
+  {
+   "id": "cowork-up-puerta-del-mar",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Phone booths, coffee and kitchen only; no terrace/cafe/policy."
+  },
+  {
+   "id": "coworking-tambori",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Fetch reset, read via Chrome; nothing on terrace/cafe/talk."
+  },
+  {
+   "id": "espai-groc",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Free specialty coffee machine only."
+  },
+  {
+   "id": "expreshub",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Soundproof call booths, free tea/coffee, kitchen; no policy/terrace/cafe."
+  },
+  {
+   "id": "inngenio-coworking",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Free coffee/kitchen; private offices for silence; no policy/terrace/cafe."
+  },
+  {
+   "id": "multiprecio-benimaclet",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Free specialty coffee included, not a café; no terrace/policy."
+  },
+  {
+   "id": "niu-office-maritim",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Quiet desks, one phone booth; no policy/terrace/cafe."
+  },
+  {
+   "id": "red-coworking",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Quiet study zones and kitchen with coffee maker; no terrace/cafe/talk policy."
+  },
+  {
+   "id": "uiwork-benimaclet",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Coworking inside an English language school; page has no relevant spec."
+  },
+  {
+   "id": "young-workspaces-cabanyal",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Quiet environment, phone booth, coffee station, kitchen; Italo Disco cafe and patio snippets are The Hague/Amsterdam, not Cabanyal."
+  },
+  {
+   "id": "the-workshop-coworking-campanar",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "Coffee machine/microwave rest area only."
+  },
+  {
+   "id": "memento-coworking",
+   "status": "no",
+   "date_read": "2026-12-07",
+   "reasons": {
+    "policy": {
+     "value": "not_found"
+    },
+    "cafe": {
+     "value": "not_found"
+    },
+    "terrace": {
+     "value": "not_found"
+    }
+   },
+   "note": "not operating (earlier check)"
+  }
+ ]
+}

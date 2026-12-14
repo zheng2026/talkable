@@ -1,0 +1,257 @@
+[
+ {
+  "id": "fixture-desk-1",
+  "name": "Fixture Desk One (test)",
+  "address": "1 Test Street, Fixture Town",
+  "barrio": "Test Quarter",
+  "lat": 0.004,
+  "lon": -0.006,
+  "geocode_source": "manual",
+  "website": "https://example.com/fixture-desk-1",
+  "day_pass": null,
+  "email": null,
+  "phone": null,
+  "contact_source_url": "",
+  "operating": {
+   "value": "unknown",
+   "evidence": "fixture",
+   "url": "",
+   "date_read": "2026-12-14"
+  },
+  "claims": {
+   "terrace": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "own_cafe": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_space": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_policy": {
+    "value": "yes",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-1/rules",
+    "evidence": "Test sentence: quiet calls are fine at every desk.",
+    "date_read": "2026-12-14"
+   }
+  },
+  "notes": "TEST FIXTURE: invented place, not real."
+ },
+ {
+  "id": "fixture-desk-2",
+  "name": "Fixture Desk Two (test)",
+  "address": "2 Test Street, Fixture Town",
+  "barrio": "Test Quarter",
+  "lat": -0.003,
+  "lon": 0.002,
+  "geocode_source": "manual",
+  "website": "https://example.com/fixture-desk-2",
+  "day_pass": null,
+  "email": null,
+  "phone": null,
+  "contact_source_url": "",
+  "operating": {
+   "value": "unknown",
+   "evidence": "fixture",
+   "url": "",
+   "date_read": "2026-12-14"
+  },
+  "claims": {
+   "terrace": {
+    "value": "yes",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-2/rules",
+    "evidence": "Test sentence: a roof terrace for members.",
+    "date_read": "2026-12-14"
+   },
+   "own_cafe": {
+    "value": "yes",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-2/rules",
+    "evidence": "Test sentence: our own café is on the ground floor.",
+    "date_read": "2026-12-14"
+   },
+   "talk_space": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_policy": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   }
+  },
+  "notes": "TEST FIXTURE: invented place, not real."
+ },
+ {
+  "id": "fixture-desk-3",
+  "name": "Fixture Desk Three (test)",
+  "address": "3 Test Street, Fixture Town",
+  "barrio": "Test Quarter",
+  "lat": 0.001,
+  "lon": 0.008,
+  "geocode_source": "manual",
+  "website": "https://example.com/fixture-desk-3",
+  "day_pass": null,
+  "email": null,
+  "phone": null,
+  "contact_source_url": "",
+  "operating": {
+   "value": "unknown",
+   "evidence": "fixture",
+   "url": "",
+   "date_read": "2026-12-14"
+  },
+  "claims": {
+   "terrace": {
+    "value": "yes",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-3/rules",
+    "evidence": "Test sentence: a small patio behind the building.",
+    "date_read": "2026-12-14"
+   },
+   "own_cafe": {
+    "value": "no",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-3/rules",
+    "evidence": "Test sentence: a kitchen with a free coffee machine.",
+    "date_read": "2026-12-14"
+   },
+   "talk_space": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_policy": {
+    "value": "no",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-3/rules",
+    "evidence": "Test sentence: the room is silent; calls go to booths.",
+    "date_read": "2026-12-14"
+   }
+  },
+  "notes": "TEST FIXTURE: invented place, not real."
+ },
+ {
+  "id": "fixture-desk-4",
+  "name": "Fixture Desk Four (test)",
+  "address": "4 Test Street, Fixture Town",
+  "barrio": "Test Quarter",
+  "lat": -0.007,
+  "lon": -0.004,
+  "geocode_source": "manual",
+  "website": "https://example.com/fixture-desk-4",
+  "day_pass": null,
+  "email": null,
+  "phone": null,
+  "contact_source_url": "",
+  "operating": {
+   "value": "unknown",
+   "evidence": "fixture",
+   "url": "",
+   "date_read": "2026-12-14"
+  },
+  "claims": {
+   "terrace": {
+    "value": "no",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-4/rules",
+    "evidence": "Test sentence: no outdoor space.",
+    "date_read": "2026-12-14"
+   },
+   "own_cafe": {
+    "value": "no",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-4/rules",
+    "evidence": "Test sentence: no café.",
+    "date_read": "2026-12-14"
+   },
+   "talk_space": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_policy": {
+    "value": "no",
+    "source_type": "own_site",
+    "url": "https://example.com/fixture-desk-4/rules",
+    "evidence": "Test sentence: silent room.",
+    "date_read": "2026-12-14"
+   }
+  },
+  "notes": "TEST FIXTURE: invented place, not real."
+ },
+ {
+  "id": "fixture-desk-5",
+  "name": "Fixture Desk Five (test)",
+  "address": "5 Test Street, Fixture Town",
+  "barrio": "Test Quarter",
+  "lat": 0.006,
+  "lon": 0.004,
+  "geocode_source": "manual",
+  "website": "https://example.com/fixture-desk-5",
+  "day_pass": null,
+  "email": null,
+  "phone": null,
+  "contact_source_url": "",
+  "operating": {
+   "value": "unknown",
+   "evidence": "fixture",
+   "url": "",
+   "date_read": "2026-12-14"
+  },
+  "claims": {
+   "terrace": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "own_cafe": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_space": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   },
+   "talk_policy": {
+    "value": "unknown",
+    "source_type": "none",
+    "url": "",
+    "evidence": "fixture: nothing stated",
+    "date_read": "2026-12-14"
+   }
+  },
+  "notes": "TEST FIXTURE: invented place, not real."
+ }
+]

@@ -1,0 +1,299 @@
+{
+ "schema": "prices/1",
+ "read_on": "2026-12-14",
+ "vat": {
+  "rate": 0.21,
+  "name": "IVA"
+ },
+ "about": "Read from each space's own pages on 2026-12-14 (working files/research/prices_2026-12-14/). eur as published; iva as the page says. Only the 31 places on the numbered list were read; the 21 quiet places were not.",
+ "places": {
+  "1punto6-coworking": {
+   "day": {
+    "eur": 40,
+    "iva": "unstated",
+    "from": true,
+    "plan": "Pase Diario",
+    "quote": "Pase Diario - Desde 40€ · Pase Semanal - Desde 150€",
+    "iva_quote": null,
+    "url": "https://1punto6.com/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "cowork-inside": {
+   "month": {
+    "eur": 210,
+    "iva": "plus",
+    "from": false,
+    "plan": "Jornada completa (Puesto individual con acceso 24/7)",
+    "quote": "Jornada completa · Puesto individual con acceso 24/7 · 210 € + IVA / mes",
+    "iva_quote": null,
+    "url": "https://coworkinside.com/precios-coworking-valencia/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "coworking-valencia-gozalbo": {
+   "day": {
+    "eur": 18,
+    "iva": "unstated",
+    "from": false,
+    "plan": "COWORKING PUNTUAL (Jornada completa)",
+    "quote": "COWORKING PUNTUAL · 18€/día · Jornada completa",
+    "iva_quote": null,
+    "url": "https://coworkingvalencia.com/tarifas/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 180,
+    "iva": "unstated",
+    "from": false,
+    "plan": "COWORKING JORNADA COMPLETA (FRECUENTE), 20 días al mes",
+    "quote": "COWORKING JORNADA COMPLETA · 180€/mes · 20 días al mes",
+    "iva_quote": null,
+    "url": "https://coworkingvalencia.com/tarifas/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "edom-coworking": {
+   "month": {
+    "eur": 120,
+    "iva": "plus",
+    "from": false,
+    "plan": "Flex Month",
+    "quote": "Flex Month ·  · Perfect for flexible workers ·  · €120/month · Flexible desk",
+    "iva_quote": "* All prices are excl. IVA, invoice on request.",
+    "url": "https://edomcoworking.es/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "garage-coworking-club-house": {
+   "day": {
+    "eur": 15,
+    "iva": "plus",
+    "from": false,
+    "plan": "pase de día (Zona Flex hot desk)",
+    "quote": "o 15 € + IVA (18,15 € IVA incluido) el pase de día",
+    "iva_quote": null,
+    "url": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 185,
+    "iva": "plus",
+    "from": false,
+    "plan": "Hot desk mensual (Zona Flex, Mon-Fri 9:00-19:00)",
+    "quote": "la Zona Flex: 14 puestos de hot desk de lunes a viernes de 9:00 a 19:00, por 185 €/mes + IVA (223,85 € IVA incluido)",
+    "iva_quote": null,
+    "url": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "llum-coworking": {
+   "day": {
+    "eur": 25,
+    "iva": "plus",
+    "from": false,
+    "plan": "Pase de día",
+    "quote": "Pase de día · 25€ + IVA · De lunes a jueves, de 9:00 a 18:00.",
+    "iva_quote": null,
+    "url": "https://llumcoworking.com/tarifas/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 205,
+    "iva": "plus",
+    "from": false,
+    "plan": "Mesa Estándar (puesto fijo) (marked “Completo”: full when read)",
+    "quote": "Mesa Estándar · 205€ + IVA* · Completo · Mesa de 150 x 60 cm",
+    "iva_quote": null,
+    "url": "https://llumcoworking.com/tarifas/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "merkato-hub": {
+   "day": {
+    "eur": 30,
+    "iva": "unstated",
+    "from": false,
+    "plan": "Day Pass",
+    "quote": "Day Pass · ● Puesto flexible. · ● Uso de espacios comunes: Cafetería. · ● Fianza y preaviso cancelación no necesarios. · RESERVA AQUÍ · Precio: · 30€",
+    "iva_quote": null,
+    "url": "https://merkatohub.com/tarifas/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "mosaico-coworking": {
+   "day": {
+    "eur": 16,
+    "iva": "plus",
+    "from": false,
+    "plan": "PASS DAY (hot-desk)",
+    "quote": "PASS DAY · (hot-desk) · 16€/día",
+    "iva_quote": "Precios sin Iva.",
+    "url": "https://www.mosaicovalencia.com/tarifas",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 190,
+    "iva": "plus",
+    "from": false,
+    "plan": "PUESTO FIJO (full time)",
+    "quote": "Precios sin Iva. · OPCIONES puestos fijos · 01 · PUESTO FIJO · (full time) · 190€/mes",
+    "iva_quote": null,
+    "url": "https://www.mosaicovalencia.com/tarifas",
+    "date_read": "2026-12-14"
+   }
+  },
+  "mundo-sostenible-primado-reig": {
+   "month": {
+    "eur": 95,
+    "iva": "plus",
+    "from": false,
+    "plan": "Coworking (1 pers., Valencia)",
+    "quote": "Entrada libre 24 horas de Lunes a Domingo · 95€ · /mes (sin IVA)",
+    "iva_quote": null,
+    "url": "http://www.mundosostenible.es/espacio.php?s=coworking",
+    "date_read": "2026-12-14"
+   }
+  },
+  "nomadom-paseo-ruzafa": {
+   "day": {
+    "eur": 25,
+    "iva": "unstated",
+    "from": true,
+    "plan": "Day pass",
+    "quote": "Day pass · Desde 25 Euros al día con una duración máxima de 9 horas de 09:00 a 18:00.",
+    "iva_quote": null,
+    "url": "https://nomadom.es/soluciones/coworking/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 300,
+    "iva": "unstated",
+    "from": true,
+    "plan": "1 mes",
+    "quote": "1 mes · Desde 10 Euros al día (300 Euros al mes) de lunes a viernes.",
+    "iva_quote": null,
+    "url": "https://nomadom.es/soluciones/coworking/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "vortex-centro": {
+   "day": {
+    "eur": 25,
+    "iva": "plus",
+    "from": false,
+    "plan": "PASE DIARIO",
+    "quote": "Uso ocasional · PASE DIARIO · 25€ · + IVA",
+    "iva_quote": null,
+    "url": "https://vortexcoworking.es/tarifas-vortex-centro/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 215,
+    "iva": "plus",
+    "from": false,
+    "plan": "FLEX FULL (hotdesk, 20 días al mes, laborables 8-18h)",
+    "quote": "FLEX FULL · 215€ · /mes + IVA · ✓ Días laborables de 8h a 18h · ✓ 20 días al mes · ✓ Hotdesk",
+    "iva_quote": null,
+    "url": "https://vortexcoworking.es/tarifas-vortex-centro/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "vortex-ciencias": {
+   "month": {
+    "eur": 215,
+    "iva": "plus",
+    "from": false,
+    "plan": "FLEX FULL (hotdesk, 20 días al mes, laborables 8-18h)",
+    "quote": "FLEX FULL · 215€ · /mes + IVA · ✓ Días laborables de 8h a 18h · ✓ 20 días al mes · ✓ Hotdesk",
+    "iva_quote": null,
+    "url": "https://vortexcoworking.es/tarifas-vortex-ciencias/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "wayco-abastos": {
+   "day": {
+    "eur": 25,
+    "iva": "plus",
+    "from": false,
+    "plan": "PASE DE DÍA",
+    "quote": "PASE DE DÍA · 25€ + IVA · 1 día completo (de 8 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/abastos/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 155,
+    "iva": "plus",
+    "from": false,
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "quote": "FLEXIBLE · 155€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/abastos/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "wayco-cabanyal": {
+   "day": {
+    "eur": 30,
+    "iva": "plus",
+    "from": false,
+    "plan": "PASE DE DÍA",
+    "quote": "PASE DE DÍA · 30€ + IVA · 1 día completo (de 8 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/cabanyal/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 235,
+    "iva": "plus",
+    "from": false,
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "quote": "FLEXIBLE · 235€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/cabanyal/",
+    "date_read": "2026-12-14"
+   }
+  },
+  "wayco-ruzafa": {
+   "day": {
+    "eur": 30,
+    "iva": "plus",
+    "from": false,
+    "plan": "PASE DE DÍA",
+    "quote": "PASE DE DÍA · 30€ + IVA · 1 día completo (de 9 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/ruzafa/",
+    "date_read": "2026-12-14"
+   },
+   "month": {
+    "eur": 235,
+    "iva": "plus",
+    "from": false,
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "quote": "FLEXIBLE · 235€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "url": "https://wayco.es/coworking-en-valencia/ruzafa/",
+    "date_read": "2026-12-14"
+   }
+  }
+ },
+ "none": {
+  "aticco-colon": "the centre's page gives “desde 220€/persona” with no period; the 35 € day pass is on the brand page for all centres",
+  "centro-coworking-valencia": "only private offices are priced",
+  "coworking-patraix": "“a partir de 150 €” with no period stated",
+  "vital-coworking": "it rents consultation rooms to health professionals; no desk or day price",
+  "vivarium": "only coliving rooms are priced",
+  "fizz-hub": "no price on its site",
+  "tallat-workspace": "its workspace page is gone (404)",
+  "success-coworking": "its site gives a 404",
+  "espacio-bica-ruzafa": "its domain no longer answers",
+  "lesbarzer-de-la-saidia": "it has no website, only Instagram",
+  "regus-plaza-del-ayuntamiento": "Regus gives prices on request",
+  "regus-valencia-corts-valencianes": "Regus gives prices on request",
+  "cowork-monteolivete": "no website found",
+  "coworking-malvarrosa": "no website found",
+  "coworking-rio-turia": "no website found",
+  "coworking-valencia-nord": "no website found"
+ }
+}

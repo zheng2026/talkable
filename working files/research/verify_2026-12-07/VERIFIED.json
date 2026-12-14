@@ -1,0 +1,231 @@
+[
+ {
+  "id": "vortex-centro",
+  "name": "Vortex Centro",
+  "barrio": "El Pla del Remei",
+  "lat": 39.47026,
+  "lon": -0.36945,
+  "reasons": [
+   "policy",
+   "terrace"
+  ],
+  "urls": {
+   "policy": "https://vortexcoworking.es/preguntas-frecuentes/",
+   "terrace": "https://vortexcoworking.es/coworking-valencia-centro/"
+  }
+ },
+ {
+  "id": "vortex-ciencias",
+  "name": "Vortex Ciencias",
+  "barrio": "Aiora",
+  "lat": 39.46546,
+  "lon": -0.34753,
+  "reasons": [
+   "policy",
+   "terrace"
+  ],
+  "urls": {
+   "policy": "https://vortexcoworking.es/preguntas-frecuentes/",
+   "terrace": "https://vortexcoworking.es/vortex-ciencias/"
+  }
+ },
+ {
+  "id": "wayco-cabanyal",
+  "name": "Wayco Cabanyal",
+  "barrio": "El Cabanyal-El Canyamelar",
+  "lat": 39.46414,
+  "lon": -0.3345,
+  "reasons": [
+   "terrace",
+   "cafe"
+  ],
+  "urls": {
+   "terrace": "https://wayco.es/coworking-en-valencia/cabanyal/",
+   "cafe": "https://wayco.es/coworking-en-valencia/cabanyal/"
+  }
+ },
+ {
+  "id": "wayco-ruzafa",
+  "name": "Wayco Ruzafa",
+  "barrio": "Russafa",
+  "lat": 39.46447,
+  "lon": -0.36751,
+  "reasons": [
+   "terrace",
+   "cafe"
+  ],
+  "urls": {
+   "terrace": "https://wayco.es/coworking-en-valencia/ruzafa/",
+   "cafe": "https://wayco.es/coworking-en-valencia/ruzafa/"
+  }
+ },
+ {
+  "id": "coworking-patraix",
+  "name": "Coworking Patraix",
+  "barrio": "Patraix",
+  "lat": 39.45637,
+  "lon": -0.39391,
+  "reasons": [
+   "cafe"
+  ],
+  "urls": {
+   "cafe": "https://coworkingpatraix.com/servicios/"
+  }
+ },
+ {
+  "id": "garage-coworking-club-house",
+  "name": "Garage Coworking (Club House)",
+  "barrio": "El Carme",
+  "lat": 39.47728,
+  "lon": -0.38128,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://coworking-valencia.com/"
+  }
+ },
+ {
+  "id": "aticco-colon",
+  "name": "Aticco Colón",
+  "barrio": "Sant Francesc",
+  "lat": 39.46751,
+  "lon": -0.37475,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://aticco.com/aticco-colon/"
+  }
+ },
+ {
+  "id": "fizz-hub",
+  "name": "FIZZ HUB",
+  "barrio": "Russafa",
+  "lat": 39.46235,
+  "lon": -0.36442,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://fizzhub.es/"
+  }
+ },
+ {
+  "id": "1punto6-coworking",
+  "name": "1Punto6 Coworking",
+  "barrio": "El Mercat",
+  "lat": 39.47089,
+  "lon": -0.37869,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://1punto6.com/"
+  }
+ },
+ {
+  "id": "mundo-sostenible-primado-reig",
+  "name": "Coworking Valencia en Primado Reig",
+  "barrio": "Benimaclet",
+  "lat": 39.48624,
+  "lon": -0.36618,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "http://www.mundosostenible.es/espacio.php?s=coworking"
+  }
+ },
+ {
+  "id": "vital-coworking",
+  "name": "Vital Coworking",
+  "barrio": "Arrancapins",
+  "lat": 39.46136,
+  "lon": -0.38256,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://vitalcoworking.com/"
+  }
+ },
+ {
+  "id": "vivarium",
+  "name": "Vivarium Coliving & Coworking",
+  "barrio": "Russafa",
+  "lat": 39.46621,
+  "lon": -0.36721,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://www.vivariumcoliving.com/"
+  }
+ },
+ {
+  "id": "coworking-valencia-gozalbo",
+  "name": "Coworking Valencia (Maestro Gozalbo)",
+  "barrio": "Gran Via",
+  "lat": 39.46471,
+  "lon": -0.36881,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://coworkingvalencia.com/coworkingespacios-y-servicios/"
+  }
+ },
+ {
+  "id": "centro-coworking-valencia",
+  "name": "Centro Coworking Valencia (Gran Vía)",
+  "barrio": "Gran Via",
+  "lat": 39.46732,
+  "lon": -0.36887,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://centrocoworking.com/centros/cirilo-amoros"
+  }
+ },
+ {
+  "id": "edom-coworking",
+  "name": "Edom Coworking",
+  "barrio": "La Vega Baixa",
+  "lat": 39.4759,
+  "lon": -0.35108,
+  "reasons": [
+   "terrace"
+  ],
+  "urls": {
+   "terrace": "https://www.edomcoworking.es/"
+  }
+ },
+ {
+  "id": "llum-coworking",
+  "name": "Llum Coworking",
+  "barrio": "Pla del Remei",
+  "lat": 39.46739,
+  "lon": -0.37403,
+  "reasons": [
+   "policy"
+  ],
+  "urls": {
+   "policy": "https://llumcoworking.com/puestos-fijos-coworking-valencia/"
+  }
+ },
+ {
+  "id": "mosaico-coworking",
+  "name": "Mosaico Coworking",
+  "barrio": "Sant Francesc",
+  "lat": 39.47155,
+  "lon": -0.37695,
+  "reasons": [
+   "policy"
+  ],
+  "urls": {
+   "policy": "https://www.mosaicovalencia.com/"
+  }
+ }
+]

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "city": "Fixture Town",
+  "country": "ZZ",
+  "center": [
+    0.0,
+    0.0
+  ],
+  "zoom": 15,
+  "bbox": [
+    -0.05,
+    -0.05,
+    0.05,
+    0.05
+  ],
+  "languages": [
+    "en"
+  ],
+  "boundary_note": "TEST DATA ONLY: an invented town at 0,0 (open sea) to prove that a city with no reasons.json and no media builds. No place here is real.",
+  "updated": "2026-12-14",
+  "maintainers": [
+    "test fixture"
+  ],
+  "look": {
+    "title": "Overheard in Fixture Town (test data)",
+    "lede": "Test data only. Invented places at 0,0 prove that a second city builds from its own folder, with its own colours and no film.",
+    "paper": "#f1f3ef",
+    "ink": "#1d2b24",
+    "accent": "#a3482a"
+  }
+}

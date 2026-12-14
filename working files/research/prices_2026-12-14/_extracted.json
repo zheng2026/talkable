@@ -1,0 +1,770 @@
+{
+ "read_on": "2026-12-14",
+ "places": {
+  "1punto6-coworking": {
+   "day": {
+    "eur": 40,
+    "per": "day",
+    "plan": "Pase Diario",
+    "from": true,
+    "iva": "unstated",
+    "quote": "Pase Diario - Desde 40€ · Pase Semanal - Desde 150€",
+    "iva_quote": null,
+    "page": "https://1punto6.com/"
+   },
+   "month": null,
+   "other": [
+    {
+     "eur": 150,
+     "per": "week",
+     "plan": "Pase Semanal",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Pase Diario - Desde 40€ · Pase Semanal - Desde 150€",
+     "iva_quote": null,
+     "page": "https://1punto6.com/"
+    },
+    {
+     "eur": 350,
+     "per": "month",
+     "plan": "Despacho privado (private office, not a shared desk)",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Alquiler de oficina mensual desde 350€ · Despacho privado desde 350€ al mes.",
+     "iva_quote": null,
+     "page": "https://1punto6.com/oficinas/"
+    }
+   ],
+   "notes": "The only monthly price ('Mensual · Desde 350€ el mes') is a private office (Despacho privado), so month = null. The site sells offices; the day pass text says 'espacio de trabajo puntual' without saying whether it is a shared desk or an office. No IVA wording in the snippets."
+  },
+  "aticco-colon": {
+   "day": null,
+   "month": {
+    "eur": 220,
+    "per": "month",
+    "plan": "COWORKING FLEX",
+    "from": true,
+    "iva": "unstated",
+    "quote": "COWORKING FLEX · ¿Eres un profesional on the go? Siéntate a tu aire en nuestros espacios compartidos. · DESDE 220€/PERSONA",
+    "iva_quote": null,
+    "page": "https://aticco.com/aticco-colon/"
+   },
+   "other": [
+    {
+     "eur": 300,
+     "per": "month",
+     "plan": "COWORKING FIX",
+     "from": true,
+     "iva": "unstated",
+     "quote": "COWORKING FIX · Tu lugar de trabajo exclusivo. Deja tus cosas y relájate. · DESDE 300€/PERSONA",
+     "iva_quote": null,
+     "page": "https://aticco.com/aticco-colon/"
+    }
+   ],
+   "notes": "Colón's own page says DESDE 220€/PERSONA for Flex and 300€ for Fix, but the snippet does not say 'per month'. Taken as monthly because both are membership plans. The brand-wide /planes/ page has a day pass at '35€/PERSONA (+IVA)' and a 30-day bono at '300€/PERSONA (+IVA)', with no tie to Colón, so they are not used. The /planes/ page also lists per-branch Flex prices (99-250€) without branch names in the snippets."
+  },
+  "centro-coworking-valencia": {
+   "day": null,
+   "month": null,
+   "other": [
+    {
+     "eur": 249,
+     "per": "month",
+     "plan": "Oficina 10 puestos, per seat (private office, Cirilo Amorós)",
+     "from": true,
+     "iva": "plus",
+     "quote": "Desde · 249 € / puesto al mes · IVA no incluido",
+     "iva_quote": null,
+     "page": "https://centrocoworking.com/oficinas/oficina-10-puestos"
+    }
+   ],
+   "notes": "Only private offices (per seat), domiciliación and rooms are priced. No shared-desk day pass or monthly desk is published."
+  },
+  "cowork-inside": {
+   "day": null,
+   "month": {
+    "eur": 210,
+    "per": "month",
+    "plan": "Jornada completa (Puesto individual con acceso 24/7)",
+    "from": false,
+    "iva": "plus",
+    "quote": "Jornada completa · Puesto individual con acceso 24/7 · 210 € + IVA / mes",
+    "iva_quote": null,
+    "page": "https://coworkinside.com/precios-coworking-valencia/"
+   },
+   "other": [
+    {
+     "eur": 140,
+     "per": "month",
+     "plan": "Media jornada (mornings 8-14 or afternoons 15-21 only)",
+     "from": false,
+     "iva": "plus",
+     "quote": "Media jornada · De mañana o de tarde · 140 € + IVA / mes",
+     "iva_quote": null,
+     "page": "https://coworkinside.com/precios-coworking-valencia/"
+    }
+   ],
+   "notes": "The cheapest plan (140 €) gives half days only, so the full-day 210 € plan is the month price. The site's 'desde 140 €' headline refers to that half-day plan. No day pass is published. Private seats are 'precio a medida'."
+  },
+  "coworking-patraix": {
+   "day": null,
+   "month": null,
+   "other": [
+    {
+     "eur": 150,
+     "per": "unstated",
+     "plan": "puestos de trabajo (unit not written)",
+     "from": true,
+     "iva": "unstated",
+     "quote": "en Valencia disponemos de puestos de trabajo a partir de 150 € y despachos",
+     "iva_quote": null,
+     "page": "https://coworkingpatraix.com/coworking-en-valencia/"
+    }
+   ],
+   "notes": "'puestos de trabajo a partir de 150 €' does not say per month or per day, so month = null. It is very likely monthly, but that is not written. Ask the space."
+  },
+  "coworking-valencia-gozalbo": {
+   "day": {
+    "eur": 18,
+    "per": "day",
+    "plan": "COWORKING PUNTUAL (Jornada completa)",
+    "from": false,
+    "iva": "unstated",
+    "quote": "COWORKING PUNTUAL · 18€/día · Jornada completa",
+    "iva_quote": null,
+    "page": "https://coworkingvalencia.com/tarifas/"
+   },
+   "month": {
+    "eur": 180,
+    "per": "month",
+    "plan": "COWORKING JORNADA COMPLETA (FRECUENTE), 20 días al mes",
+    "from": false,
+    "iva": "unstated",
+    "quote": "COWORKING JORNADA COMPLETA · 180€/mes · 20 días al mes",
+    "iva_quote": null,
+    "page": "https://coworkingvalencia.com/tarifas/"
+   },
+   "other": [
+    {
+     "eur": 3.5,
+     "per": "hour",
+     "plan": "COWORKING PUNTUAL (por hora)",
+     "from": false,
+     "iva": "unstated",
+     "quote": "COWORKING PUNTUAL · 3,5€/hora · Precio por hora",
+     "iva_quote": null,
+     "page": "https://coworkingvalencia.com/tarifas/"
+    },
+    {
+     "eur": 100,
+     "per": "month",
+     "plan": "COWORKING MEDIA JORNADA, 20 días al mes (half days)",
+     "from": false,
+     "iva": "unstated",
+     "quote": "COWORKING MEDIA JORNADA · 100€/mes · 20 días al mes",
+     "iva_quote": null,
+     "page": "https://coworkingvalencia.com/tarifas/"
+    }
+   ],
+   "notes": "DOUBT: the monthly price is the top step of a days-per-month ladder (1/2/3/4/10/20 días al mes). It is taken as the month price because 20 full days is about every weekday of a month. If 'packs' should exclude it, move it to other. The tarifas page snippets were cut ('… 20 more'), so a separate monthly fixed-desk plan may exist. No IVA wording in the visible snippets."
+  },
+  "edom-coworking": {
+   "day": null,
+   "month": {
+    "eur": 120,
+    "per": "month",
+    "plan": "Flex Month",
+    "from": false,
+    "iva": "plus",
+    "quote": "Flex Month ·  · Perfect for flexible workers ·  · €120/month · Flexible desk",
+    "iva_quote": "* All prices are excl. IVA, invoice on request.",
+    "page": "https://edomcoworking.es/"
+   },
+   "other": [
+    {
+     "eur": 150,
+     "per": "month",
+     "plan": "Fix Month (fixed desk)",
+     "from": false,
+     "iva": "plus",
+     "quote": "Fix Month ·  · Your dedicated workspace ·  · €150/month · Fixed desk",
+     "iva_quote": "* All prices are excl. IVA, invoice on request.",
+     "page": "https://edomcoworking.es/"
+    },
+    {
+     "eur": 90,
+     "per": "month",
+     "plan": "10 Flex Days (10 day passes per month)",
+     "from": false,
+     "iva": "plus",
+     "quote": "10 Flex Days ·  · For part-time coworkers ·  · €90/month · 10 monthly day passes",
+     "iva_quote": "* All prices are excl. IVA, invoice on request.",
+     "page": "https://edomcoworking.es/"
+    }
+   ],
+   "notes": "No single day pass is published (only the 10 Flex Days pack). The page is JS-rendered."
+  },
+  "garage-coworking-club-house": {
+   "day": {
+    "eur": 15,
+    "per": "day",
+    "plan": "pase de día (Zona Flex hot desk)",
+    "from": false,
+    "iva": "plus",
+    "quote": "o 15 € + IVA (18,15 € IVA incluido) el pase de día",
+    "iva_quote": null,
+    "page": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/"
+   },
+   "month": {
+    "eur": 185,
+    "per": "month",
+    "plan": "Hot desk mensual (Zona Flex, Mon-Fri 9:00-19:00)",
+    "from": false,
+    "iva": "plus",
+    "quote": "la Zona Flex: 14 puestos de hot desk de lunes a viernes de 9:00 a 19:00, por 185 €/mes + IVA (223,85 € IVA incluido)",
+    "iva_quote": null,
+    "page": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/"
+   },
+   "other": [
+    {
+     "eur": 240,
+     "per": "month",
+     "plan": "puesto fijo 24/7 (Zona Focus)",
+     "from": false,
+     "iva": "plus",
+     "quote": "puesto fijo 240 €/mes · pase de día 15 € · bono de 10 días 120 € (+ IVA;",
+     "iva_quote": null,
+     "page": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/"
+    },
+    {
+     "eur": 120,
+     "per": "pack",
+     "plan": "bono de 10 días",
+     "from": false,
+     "iva": "plus",
+     "quote": "bono de 10 días 120 € (+ IVA; con IVA: 223,85 €, 290,40 €, 18,15 € y 145,20 €)",
+     "iva_quote": null,
+     "page": "https://coworking-valencia.com/garage-coworking-valencia-club-house-2/"
+    }
+   ],
+   "notes": "All Garage pages (ES and EN) agree: hot desk 185, fixed 240, day 15, 10-day bono 120, all + IVA. The hot desk is Mon-Fri 9-19 only. Reception is closed 21-25 Dec with no day passes."
+  },
+  "llum-coworking": {
+   "day": {
+    "eur": 25,
+    "per": "day",
+    "plan": "Pase de día",
+    "from": false,
+    "iva": "plus",
+    "quote": "Pase de día · 25€ + IVA · De lunes a jueves, de 9:00 a 18:00.",
+    "iva_quote": null,
+    "page": "https://llumcoworking.com/tarifas/"
+   },
+   "month": {
+    "eur": 205,
+    "per": "month",
+    "plan": "Mesa Estándar (puesto fijo)",
+    "from": false,
+    "iva": "plus",
+    "quote": "Mesa Estándar · 205€ + IVA* · Completo · Mesa de 150 x 60 cm",
+    "iva_quote": null,
+    "page": "https://llumcoworking.com/tarifas/"
+   },
+   "other": [
+    {
+     "eur": 230,
+     "per": "month",
+     "plan": "Mesa Grande (puesto fijo)",
+     "from": false,
+     "iva": "plus",
+     "quote": "Mesa Grande · 230€ + IVA* · Quedan 2 mesas grandes disponibles",
+     "iva_quote": null,
+     "page": "https://llumcoworking.com/tarifas/"
+    },
+    {
+     "eur": 15,
+     "per": "day",
+     "plan": "Pase de medio día (4,5 h)",
+     "from": false,
+     "iva": "plus",
+     "quote": "Pase de medio día · 15€ + IVA · 4,5 h",
+     "iva_quote": null,
+     "page": "https://llumcoworking.com/tarifas/"
+    },
+    {
+     "eur": 95,
+     "per": "pack",
+     "plan": "Bono 5 pases día completo",
+     "from": false,
+     "iva": "plus",
+     "quote": "Bono 5 pases día completo · 95€ + IVA · 5 pases de 9 h",
+     "iva_quote": null,
+     "page": "https://llumcoworking.com/tarifas/"
+    }
+   ],
+   "notes": "Mesa Estándar 205 is marked 'Completo' (sold out, waiting list); Mesa Grande 230 has 2 left. The day pass is Mon-Thu 9-18 only. No monthly flex desk is published."
+  },
+  "merkato-hub": {
+   "day": {
+    "eur": 30,
+    "per": "day",
+    "plan": "Day Pass",
+    "from": false,
+    "iva": "unstated",
+    "quote": "● Fianza y preaviso cancelación no necesarios. · RESERVA AQUÍ · Precio: · 30€",
+    "iva_quote": null,
+    "page": "https://merkatohub.com/tarifas/"
+   },
+   "month": null,
+   "other": [
+    {
+     "eur": 200,
+     "per": "pack",
+     "plan": "Day Pass 10 (10 días de uso a lo largo de 2 meses)",
+     "from": false,
+     "iva": "unstated",
+     "quote": "● 10 días de uso a lo largo de 2 meses. · RESERVA AQUÍ · Precio: · 200€",
+     "iva_quote": null,
+     "page": "https://merkatohub.com/tarifas/"
+    },
+    {
+     "eur": 300,
+     "per": "unstated",
+     "plan": "plan listed before 'Day Pass' (name not in snippet)",
+     "from": false,
+     "iva": "unstated",
+     "quote": "● Networking y participación en las actividades para la comunidad Merkato Hub. · RESERVA AQUÍ · Precio: · 300€",
+     "iva_quote": null,
+     "page": "https://merkatohub.com/tarifas/"
+    }
+   ],
+   "notes": "DOUBT: on this page each plan's 'Precio' comes AFTER its description (Salas → 50€/h, Oficina virtual → 40€/mes). So the 30€ belongs to 'Day Pass', 200€ to 'Day Pass 10', and 300€ to the plan before Day Pass, whose name and unit (probably a monthly desk) are not in the snippets. Month left null. Re-read the page to name the 300€ plan."
+  },
+  "mosaico-coworking": {
+   "day": {
+    "eur": 16,
+    "per": "day",
+    "plan": "PASS DAY (hot-desk)",
+    "from": false,
+    "iva": "plus",
+    "quote": "PASS DAY · (hot-desk) · 16€/día",
+    "iva_quote": "Precios sin Iva.",
+    "page": "https://www.mosaicovalencia.com/tarifas"
+   },
+   "month": {
+    "eur": 190,
+    "per": "month",
+    "plan": "PUESTO FIJO (full time)",
+    "from": false,
+    "iva": "plus",
+    "quote": "Precios sin Iva. · OPCIONES puestos fijos · 01 · PUESTO FIJO · (full time) · 190€/mes",
+    "iva_quote": null,
+    "page": "https://www.mosaicovalencia.com/tarifas"
+   },
+   "other": [
+    {
+     "eur": 130,
+     "per": "month",
+     "plan": "PART TIME (mañanas / tardes)",
+     "from": false,
+     "iva": "plus",
+     "quote": "PART TIME · (mañanas) · 130€/mes",
+     "iva_quote": "Precios sin Iva.",
+     "page": "https://www.mosaicovalencia.com/tarifas"
+    },
+    {
+     "eur": 70,
+     "per": "week",
+     "plan": "PASS WEEK (hot-desk, 5 días seguidos)",
+     "from": false,
+     "iva": "plus",
+     "quote": "PASS WEEK · (hot-desk) · 70€/pase",
+     "iva_quote": "Precios sin Iva.",
+     "page": "https://www.mosaicovalencia.com/tarifas"
+    }
+   ],
+   "notes": "Fixed desk in a shared room of up to 8 coworkers, 24 h access. The day pass is Mon-Fri 09:00-18:30."
+  },
+  "mundo-sostenible-primado-reig": {
+   "day": null,
+   "month": {
+    "eur": 95,
+    "per": "month",
+    "plan": "Coworking (1 pers., Valencia)",
+    "from": false,
+    "iva": "plus",
+    "quote": "Entrada libre 24 horas de Lunes a Domingo · 95€ · /mes (sin IVA)",
+    "iva_quote": null,
+    "page": "http://www.mundosostenible.es/espacio.php?s=coworking"
+   },
+   "other": [],
+   "notes": "The listing card on the home page agrees: 'Coworking · Valencia · 30 m2 · 1 pers. · 95 · €/mes sin IVA'. It also says '7 Disponibles', a 2-month deposit (Fianza 2 Meses) and a flexible commitment. 95 € is unusually low; check whether it is a shared desk or a limited-use plan. No day pass is published."
+  },
+  "nomadom-paseo-ruzafa": {
+   "day": {
+    "eur": 25,
+    "per": "day",
+    "plan": "Day pass",
+    "from": true,
+    "iva": "unstated",
+    "quote": "Day pass · Desde 25 Euros al día con una duración máxima de 9 horas de 09:00 a 18:00.",
+    "iva_quote": null,
+    "page": "https://nomadom.es/soluciones/coworking/"
+   },
+   "month": {
+    "eur": 300,
+    "per": "month",
+    "plan": "1 mes",
+    "from": true,
+    "iva": "unstated",
+    "quote": "1 mes · Desde 10 Euros al día (300 Euros al mes) de lunes a viernes.",
+    "iva_quote": null,
+    "page": "https://nomadom.es/soluciones/coworking/"
+   },
+   "other": [
+    {
+     "eur": 285,
+     "per": "month",
+     "plan": "1 año (285 €/mes with a contract of a year or more)",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Desde un poco más de 9 Euros al día (285 Euros al mes contratando un año o más) de lunes a viernes.",
+     "iva_quote": null,
+     "page": "https://nomadom.es/soluciones/coworking/"
+    },
+    {
+     "eur": 15,
+     "per": "day",
+     "plan": "Mid day pass (max 5 h)",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Mid day pass · Desde 15 Euros al día con una duración máxima de 5 horas al día.",
+     "iva_quote": null,
+     "page": "https://nomadom.es/soluciones/coworking/"
+    },
+    {
+     "eur": 105,
+     "per": "week",
+     "plan": "Week pass",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Week pass · Desde 21 Euros al día (105 Euros la semana)",
+     "iva_quote": null,
+     "page": "https://nomadom.es/soluciones/coworking/"
+    },
+    {
+     "eur": 190,
+     "per": "pack",
+     "plan": "Bono 10",
+     "from": true,
+     "iva": "unstated",
+     "quote": "Bono 10 · Desde 19 Euros al día (190 Euros bono de 10 accesos)",
+     "iva_quote": null,
+     "page": "https://nomadom.es/soluciones/coworking/"
+    }
+   ],
+   "notes": "The month price is the 1-month plan (300); 285/month needs a contract of a year or more (in other). The site's headline 'Coworking · Desde 7 € al día' matches no listed plan and is not used. No IVA wording in the snippets."
+  },
+  "vital-coworking": {
+   "day": null,
+   "month": null,
+   "other": [],
+   "notes": "The fetched page is https://vitalcoworking.com/ (the list has https://coworkingvital.com/). Its prices are for health-practitioner consulting rooms (boxes with waiting room, minor-surgery room, hour bonos) and training rooms, with mentions of Murcia, Alicante and Palma. No Valencia desk price is visible. The site may be a different business: check the URL."
+  },
+  "vivarium": {
+   "day": null,
+   "month": null,
+   "other": [],
+   "notes": "Only coliving room prices (985-1.309 €/month for private rooms) are published. Per the brief these are not desk prices. No coworking-only price."
+  },
+  "vortex-centro": {
+   "day": {
+    "eur": 25,
+    "per": "day",
+    "plan": "PASE DIARIO",
+    "from": false,
+    "iva": "plus",
+    "quote": "Uso ocasional · PASE DIARIO · 25€ · + IVA",
+    "iva_quote": null,
+    "page": "https://vortexcoworking.es/tarifas-vortex-centro/"
+   },
+   "month": {
+    "eur": 215,
+    "per": "month",
+    "plan": "FLEX FULL (hotdesk, 20 días al mes, laborables 8-18h)",
+    "from": false,
+    "iva": "plus",
+    "quote": "FLEX FULL · 215€ · /mes + IVA · ✓ Días laborables de 8h a 18h · ✓ 20 días al mes · ✓ Hotdesk",
+    "iva_quote": null,
+    "page": "https://vortexcoworking.es/tarifas-vortex-centro/"
+   },
+   "other": [
+    {
+     "eur": 250,
+     "per": "month",
+     "plan": "FIXED (mesa fija)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIXED · 250€ · /mes + IVA · ✓ Acceso horario extendido · ✓ Mensual · ✓ Mesa fija y silla plus",
+     "iva_quote": null,
+     "page": "https://vortexcoworking.es/tarifas-vortex-centro/"
+    },
+    {
+     "eur": 280,
+     "per": "month",
+     "plan": "FIXED TALK (mesa fija 'Talk Zone')",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIXED TALK · 280€ · /mes + IVA · ✓ Acceso horario extendido · ✓ Mensual · ✓ Mesa fija ``Talk Zone``",
+     "iva_quote": null,
+     "page": "https://vortexcoworking.es/tarifas-vortex-centro/"
+    },
+    {
+     "eur": 160,
+     "per": "month",
+     "plan": "FLEX 10D (10 días al mes)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FLEX 10D · 160€ · /mes + IVA · ✓ Días laborables de 8h a 18h · ✓ 10 días al mes",
+     "iva_quote": null,
+     "page": "https://vortexcoworking.es/tarifas-vortex-centro/"
+    }
+   ],
+   "notes": "Taken from the branch's own tarifas page (its virtual office uses the Calle Sorní 12 address). FLEX FULL is a monthly hot-desk plan capped at 20 weekdays (8-18h); FIXED 250 is the cheapest unlimited plan. FIXED TALK 280 is a fixed desk in a 'Talk Zone', relevant to the talk-friendly question."
+  },
+  "vortex-ciencias": {
+   "day": null,
+   "month": {
+    "eur": 215,
+    "per": "month",
+    "plan": "FLEX FULL (hotdesk, 20 días al mes, laborables 8-18h)",
+    "from": false,
+    "iva": "plus",
+    "quote": "FLEX FULL · 215€ · /mes + IVA · ✓ Días laborables de 8h a 18h · ✓ 20 días al mes · ✓ Hotdesk",
+    "iva_quote": null,
+    "page": "https://vortexcoworking.es/tarifas-vortex-ciencias/"
+   },
+   "other": [
+    {
+     "eur": 250,
+     "per": "month",
+     "plan": "FIXED (mesa fija)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIXED · 250€ · /mes + IVA · ✓ Acceso horario extendido · ✓ Mensual · ✓ Mesa fija y silla plus",
+     "iva_quote": null,
+     "page": "https://vortexcoworking.es/tarifas-vortex-ciencias/"
+    },
+    {
+     "eur": 160,
+     "per": "month",
+     "plan": "PLAN FLEX MEDIO DÍA",
+     "from": false,
+     "iva": "plus",
+     "quote": "PLAN FLEX MEDIO DÍA · 160€ · /mes + I",
+     "iva_quote": null,
+     "page": "https://vortexcoworking.es/tarifas-vortex-ciencias/"
+    }
+   ],
+   "notes": "Taken from the branch's own tarifas page (its virtual office uses the Calle Peris Brell 7T address). No day pass is visible: the Ciencias page snippets were cut ('… 16 more'). The 'PASE DIARIO · 25€ + IVA' is on the Vortex Centro tarifas page, so it is not used for Ciencias."
+  },
+  "wayco-abastos": {
+   "day": {
+    "eur": 25,
+    "per": "day",
+    "plan": "PASE DE DÍA",
+    "from": false,
+    "iva": "plus",
+    "quote": "PASE DE DÍA · 25€ + IVA · 1 día completo (de 8 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/abastos/"
+   },
+   "month": {
+    "eur": 155,
+    "per": "month",
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "from": false,
+    "iva": "plus",
+    "quote": "FLEXIBLE · 155€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/abastos/"
+   },
+   "other": [
+    {
+     "eur": 10.5,
+     "per": "other",
+     "plan": "PASE DE CAFETERÍA (3 h de trabajo + café ilimitado)",
+     "from": false,
+     "iva": "incl",
+     "quote": "PASE DE CAFETERÍA · 10,50 €",
+     "iva_quote": "Tres horas de trabajo consecutivas + café ilimitado en Wayco Abastos. · IVA incluido",
+     "page": "https://wayco.es/coworking-en-valencia/abastos/"
+    },
+    {
+     "eur": 220,
+     "per": "month",
+     "plan": "FIJO",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIJO · 220€/mes + IVA · Uso: ilimitado · Puesto fijo",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/abastos/"
+    },
+    {
+     "eur": 80,
+     "per": "month",
+     "plan": "FLEX 5 (5 días/mes)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FLEX 5 · 80€/mes + IVA · 5 días/mes",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/abastos/"
+    },
+    {
+     "eur": 210,
+     "per": "pack",
+     "plan": "BONO 10 DÍAS",
+     "from": false,
+     "iva": "plus",
+     "quote": "BONO 10 DÍAS · 210€ + IVA",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/abastos/"
+    }
+   ],
+   "notes": "The Wayco branch pages list every branch's rates. These prices are from the block headed 'Tarifas Wayco Abastos' on Abastos's own page, which comes first, before the next 'Tarifas Wayco Cabanyal' header. The tie is by page order. The EN page agrees (FLEXIBLE €155, DAY PASS € 25+ VAT)."
+  },
+  "wayco-cabanyal": {
+   "day": {
+    "eur": 30,
+    "per": "day",
+    "plan": "PASE DE DÍA",
+    "from": false,
+    "iva": "plus",
+    "quote": "PASE DE DÍA · 30€ + IVA · 1 día completo (de 8 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+   },
+   "month": {
+    "eur": 235,
+    "per": "month",
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "from": false,
+    "iva": "plus",
+    "quote": "FLEXIBLE · 235€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+   },
+   "other": [
+    {
+     "eur": 10.5,
+     "per": "other",
+     "plan": "PASE TERRAZA (3 h de trabajo + una consumición)",
+     "from": false,
+     "iva": "incl",
+     "quote": "PASE TERRAZA · 10,50 €",
+     "iva_quote": "Tres horas de trabajo consecutivas + una consumición en Wayco Cabanyal · IVA incluido",
+     "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+    },
+    {
+     "eur": 280,
+     "per": "month",
+     "plan": "FIJO",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIJO · 280€/mes + IVA · Uso: ilimitado · Puesto fijo",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+    },
+    {
+     "eur": 185,
+     "per": "month",
+     "plan": "FLEX 10 (10 días/mes)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FLEX 10 · 185€/mes + IVA · 10 días/mes",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+    },
+    {
+     "eur": 240,
+     "per": "pack",
+     "plan": "BONO 10 DÍAS",
+     "from": false,
+     "iva": "plus",
+     "quote": "BONO 10 DÍAS · 240€ + IVA",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/cabanyal/"
+    }
+   ],
+   "notes": "These prices are from the block headed 'Tarifas Wayco Cabanyal' on Cabanyal's own page, which comes first, before 'Tarifas Wayco Abastos'. The tie is by page order. The terrace pass names Wayco Cabanyal. The EN page agrees (FLEXIBLE €235, DAY PASS €30 + VAT, TERRACE PASS €10,50)."
+  },
+  "wayco-ruzafa": {
+   "day": {
+    "eur": 30,
+    "per": "day",
+    "plan": "PASE DE DÍA",
+    "from": false,
+    "iva": "plus",
+    "quote": "PASE DE DÍA · 30€ + IVA · 1 día completo (de 9 a 20h) · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+   },
+   "month": {
+    "eur": 235,
+    "per": "month",
+    "plan": "FLEXIBLE (Uso: ilimitado, puesto flexible)",
+    "from": false,
+    "iva": "plus",
+    "quote": "FLEXIBLE · 235€/mes + IVA · Uso: ilimitado · Puesto flexible",
+    "iva_quote": null,
+    "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+   },
+   "other": [
+    {
+     "eur": 10.5,
+     "per": "other",
+     "plan": "PASE DE CAFETERÍA (3 h de trabajo + una consumición)",
+     "from": false,
+     "iva": "incl",
+     "quote": "PASE DE CAFETERÍA · 10,50 €",
+     "iva_quote": "Tres horas de trabajo consecutivas + una consumición en Wayco Ruzafa · IVA incluido",
+     "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+    },
+    {
+     "eur": 280,
+     "per": "month",
+     "plan": "FIJO",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIJO · 280€/mes + IVA · Uso: ilimitado · Puesto fijo",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+    },
+    {
+     "eur": 325,
+     "per": "month",
+     "plan": "FIJO PLUS (paneles aislantes)",
+     "from": false,
+     "iva": "plus",
+     "quote": "FIJO PLUS · 325€/mes + IVA · Uso: ilimitado · Puesto fijo con paneles aislantes.",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+    },
+    {
+     "eur": 240,
+     "per": "pack",
+     "plan": "BONO 10 DÍAS",
+     "from": false,
+     "iva": "plus",
+     "quote": "BONO 10 DÍAS · 240€ + IVA · 10 pases de día completo (24€/día) de 9 a 20h",
+     "iva_quote": null,
+     "page": "https://wayco.es/coworking-en-valencia/ruzafa/"
+    }
+   ],
+   "notes": "These prices are from the block headed 'Tarifas Wayco Ruzafa' on Ruzafa's own page, which comes first, before 'Tarifas Wayco Abastos'. The tie is by page order. The EN page agrees (FLEXIBLE €235, DAY PASS €30 + VAT). Ruzafa's day pass runs 9-20h; Cabanyal's runs 8-20h."
+  }
+ },
+ "no_price": {
+  "fizz-hub": "No € amount on the fetched page: the only snippet is a services list (24/7, photo/audio room, reception). Prices not published."
+ }
+}

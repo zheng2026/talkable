@@ -1,0 +1,101 @@
+.DS_Store
+.env*
+node_modules/
+__pycache__/
+*.pyc
+.vercel/
+
+# --- cloud-upload rules (SE window, 2026-11-14) ---
+.DS_Store
+.env*
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+*secret*
+*credential*
+*token*.json
+*token*.txt
+.token*
+.vercel/
+.claude/settings.local.json
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.next/
+target/
+*.sqlite
+*.sqlite3
+*.db
+# media, archives, models, office files: kept on the Mac
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.dmg
+*.pkg
+*.iso
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
+*.npy
+*.npz
+*.parquet
+*.h5
+*.psd
+*.heic
+*.HEIC
+*.numbers
+*.xlsx
+*.pdf
+*.docx
+*.pptx
+*.epub
+# --- end cloud-upload rules ---
+# --- held back from upload, per file (SE window, 2026-11-14) ---
+/mocks/proof/a_real_3_map.png
+/mocks/proof/a_sample_map.png
+/mocks/proof/c_real_1_map.png
+/mocks/proof/c_real_2_filter.png
+/mocks/proof/c_sample_filter.png
+/mocks/proof/c_sample_map.png
+/mocks/proof/trial/a_map_fix.png
+/mocks/proof/trial/c_map_fix.png
+# --- redesign with studio (12-14): may hold studio artwork, stays off git ---
+# 2026-12-14: the redesign folder stays out (built pages hold stills of Jade's film; proofs are large),
+# except its sources, so the city page can be rebuilt from the repo (templates, OFL fonts, Leaflet, drawn banner)
+/mocks/stet_2026-12-14/*
+!/mocks/stet_2026-12-14/src/
+# --- Jade's artwork used by the city page (12-14): stays off git ---
+/cities/valencia/media/
+/for-human/REVIEW_FOR_JADE.html
+# 2026-12-14: never on GitHub: Jade's design pictures (they hold her painting), photos copied from the spaces' sites
+# (theirs, not ours), and large screenshot proofs
+/inbox/1214-designs-from Astra/
+/working files/research/photos/
+/mocks/treasure_2026-12-07/proof/

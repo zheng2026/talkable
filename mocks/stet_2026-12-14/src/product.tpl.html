@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!-- City page "Overheard" (2026-12-14). Built by scripts/build_city_page.py <city> from mocks/stet_2026-12-14/src/product.tpl.html
+     and the city folder cities/<city>/. Do not hand-edit the built file.
+     FOR AGENTS: the full data is in the script element whose id is city-data (type application/json, the only element with that id), near the end; every place is also plain HTML in
+     <section id="all-places"> (each <li id="place-<id>">); the plain files are linked in the footer. Every attribute is a claim
+     with its page and the day it was read. -->
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="description" content="__LEDE__">
+<link rel="alternate" type="application/json" href="__PLACES_LINK__" title="places.json">
+<style>__LEAFLET_CSS__</style>
+<style>
+:root{__CSSVARS__
+  --soft:color-mix(in srgb, var(--ink) 62%, var(--paper)); --faint:color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+body{display:flex;flex-direction:column}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--faint)}
+#map{height:30vh;flex:none;border-bottom:1px solid var(--line);background:var(--paper)}
+.leaflet-container{background:var(--paper);font-family:var(--sans)}
+.leaflet-tile-pane{filter:grayscale(1) sepia(.22) contrast(.36) brightness(1.34)}
+.leaflet-control-attribution{background:color-mix(in srgb, var(--paper) 80%, transparent)!important;color:var(--soft)}
+.leaflet-control-attribution a{color:var(--soft)}
+.leaflet-bar a{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.pt{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.pt i{display:block;width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.8;transition:transform .3s}
+.pt.on i{background:var(--accent);opacity:1;transform:scale(1.6)}
+.pt.off i{opacity:.15}
+.pt.sugg i{background:none;border:1.5px dashed var(--ink);width:11px;height:11px}
+.q{width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+.q i{display:block;width:4px;height:4px;border-radius:50%;background:var(--soft);opacity:.55}
+.q.u i{background:none;border:1.2px solid var(--soft);width:7px;height:7px;opacity:.7}
+.q.on i{background:var(--accent);border-color:var(--accent);opacity:1;width:7px;height:7px}
+.leaflet-popup-content-wrapper{background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.leaflet-popup-tip{background:var(--paper)}
+.leaflet-popup-content{margin:10px 12px;font:13px/1.4 var(--sans);max-width:220px}
+.qpop p{margin:0 0 4px}
+.qpop b{font:400 16px/1.25 var(--serif);display:block}
+.qpop .st{color:var(--soft);margin:2px 0 4px}
+.pt b{position:absolute;left:18px;top:-3px;white-space:nowrap;font:500 13px/1.2 var(--sans);background:var(--paper);padding:2px 6px;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+#read{flex:1;min-height:0;overflow:auto;padding:0 20px 40px}
+.scene{margin:0 -20px 18px;position:relative}
+.scene video,.scene img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--line)}
+.scene video{cursor:pointer}
+.scene figcaption{font-size:11px;color:var(--soft);text-align:right;padding:4px 20px 0}
+h1{font:400 26px/1.15 var(--serif);margin:18px 0 6px}
+.scene+h1{margin-top:0}
+.lede{margin:0 0 14px;color:var(--soft);font-size:15px;max-width:34em}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.key{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 0}
+.key svg{width:22px;height:22px}
+.key[aria-pressed="false"]{color:var(--faint)}
+.key:focus-visible,.linkbtn:focus-visible,.line>button:focus-visible,.scene video:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#lines{list-style:none;margin:0;padding:0}
+.line{border-bottom:1px solid var(--line)}
+.line[hidden]{display:none}
+.line>button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;width:100%;padding:16px 0 14px}
+.line .gl{color:var(--soft);padding-top:3px}
+.line .gl svg{width:24px;height:24px;display:block;margin-bottom:2px}
+blockquote{margin:0;font:italic 400 21px/1.36 var(--serif)}
+.gloss{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.js .who{display:none}
+.who{padding:0 0 16px 38px}
+.line.open .who{display:block}
+.line.open blockquote{color:var(--accent)}
+.who .name{font:400 19px/1.25 var(--serif);margin:0}
+.who .name a{text-decoration:none}
+.who .where{color:var(--soft);font-size:14px;margin:0 0 2px}
+.who a.src{font-size:14px}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.also{font-size:14px;color:var(--soft);margin:0 0 8px}
+.act{margin:6px 0 10px;display:flex;gap:16px}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+.pnotes p{font-size:14px;margin:4px 0 8px;padding-left:10px;border-left:2px solid var(--accent)}
+.unchecked{color:var(--accent);font-size:12px;white-space:nowrap}
+.count,.edge{color:var(--soft);font-size:14px;margin:12px 0 0;max-width:34em}
+.help{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+#all-places{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
+#all-places summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0}
+#all-places ol{list-style:none;padding:0;margin:0}
+#all-places li{padding:10px 0;border-bottom:1px solid var(--line)}
+#all-places h3{font:400 17px/1.3 var(--serif);margin:0}
+#all-places .where{color:var(--soft);font-size:13px;margin:0 0 4px}
+#all-places dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;font-size:13px;margin:0}
+#all-places dt{color:var(--soft)}
+#all-places dd{margin:0}
+#all-places li:target{background:color-mix(in srgb, var(--accent) 8%, var(--paper))}
+footer{margin-top:22px;font-size:12px;color:var(--soft)}
+footer p{margin:4px 0}
+body.picking #map{outline:3px solid var(--accent);outline-offset:-3px;cursor:crosshair}
+#pickbar{display:none;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:900;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;font-size:14px}
+body.picking #pickbar{display:flex;gap:12px;align-items:center}
+#pickbar button{all:unset;cursor:pointer;text-decoration:underline}
+dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:min(520px,92vw);padding:20px 22px;border-radius:6px}
+dialog::backdrop{background:color-mix(in srgb, var(--ink) 35%, transparent)}
+dialog h2{font:400 22px/1.2 var(--serif);margin:0 0 6px}
+dialog .lead{color:var(--soft);font-size:14px;margin:0 0 12px}
+dialog label{display:block;font-size:14px;margin:0 0 10px}
+dialog input[type=text],dialog input[type=url],dialog input:not([type]),dialog textarea,dialog select{display:block;width:100%;font:15px/1.4 var(--sans);padding:7px 8px;margin-top:3px;border:1px solid var(--faint);border-radius:4px;background:#fff;color:#111}
+dialog textarea{min-height:70px}
+dialog fieldset{border:1px solid var(--line);margin:0 0 10px;padding:6px 10px}
+dialog fieldset label{display:inline-flex;gap:6px;margin:4px 14px 4px 0}
+dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.btn{all:unset;cursor:pointer;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;font-size:14px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint)}
+.err{color:var(--accent);font-size:14px;min-height:1em;margin:4px 0}
+.small{font-size:13px;color:var(--soft)}
+#exportBox{min-height:120px;font:12px/1.3 ui-monospace,Menlo,monospace}
+.nlist{list-style:none;padding:0;margin:0 0 10px}
+.nlist li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){
+  body{display:grid;grid-template-columns:minmax(380px,480px) 1fr;grid-template-rows:100vh}
+  #map{height:100vh;order:2;border-bottom:0;border-left:1px solid var(--line)}
+  #read{order:1;padding:0 32px 60px}
+  .scene{margin:0 -32px 22px}
+  h1{font-size:32px;margin-top:32px}
+}
+@media (prefers-reduced-motion:reduce){.pt i{transition:none}}
+</style>
+</head>
+<body>
+__GLYPHS__
+<div id="map" aria-label="Map of __CITY__"></div>
+<main id="read">
+  __SCENE__
+  <h1>__TITLE__</h1>
+  <p class="lede">__LEDE__</p>
+  <div class="keys" role="group" aria-label="Show sentences by reason">
+    <button class="key" data-k="policy" aria-pressed="true"><svg aria-hidden="true"><use href="#g-policy"/></svg>__W_POLICY__</button>
+    <button class="key" data-k="cafe" aria-pressed="true"><svg aria-hidden="true"><use href="#g-cafe"/></svg>__W_CAFE__</button>
+    <button class="key" data-k="terrace" aria-pressed="true"><svg aria-hidden="true"><use href="#g-terrace"/></svg>__W_TERRACE__</button>
+  </div>
+  <ol id="lines">__LINES__</ol>
+  <p class="count" id="count"></p>
+  <div id="suggWrap"></div>
+  <p class="edge">__EDGE__</p>
+  <div class="help"><button type="button" class="linkbtn" id="addBtn">Add a place</button><button type="button" class="linkbtn" id="notesBtn">Your notes (0)</button></div>
+  <section id="all-places" aria-label="Every place that was read">
+    <details><summary>All __NALL__ places that were read, with every answer</summary><ol>__ALLPLACES__</ol></details>
+  </section>
+  <footer>
+    <p>For agents and builders: the data of this page is in the JSON block <code>#city-data</code>; the plain files are
+      <a href="__PLACES_LINK__">places.json</a><span data-if="__REASONS_LINK__"> and <a href="__REASONS_LINK__">reasons.json</a></span>.
+      Every answer is a claim with its page and the day it was read. Unknown stays unknown.</p>
+    <p>Map data © OpenStreetMap contributors. Built __BUILT__ from cities/__SLUG__/.</p>
+  </footer>
+</main>
+<div id="pickbar">Tap the map where the place is <button type="button" id="pickCancel">Cancel</button></div>
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+
+<script type="application/json" id="city-data">__DATA_JSON__</script>
+<script>__LEAFLET_JS__</script>
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+const DATA = JSON.parse(document.getElementById("city-data").textContent);
+const SLUG = "__SLUG__";
+const WORD = __WORDS_JS__;
+const PLACES = DATA.places, BYID = Object.fromEntries(PLACES.map(p => [p.id, p]));
+const show = {policy:true, cafe:true, terrace:true};
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-if]").forEach(el => { if (!el.dataset.if) el.remove(); });
+
+// ---------- the scene: plays once, muted, then holds its last frame; reduced motion keeps the still ----------
+const vid = document.querySelector(".scene video");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (vid){
+  if (!still) vid.play().catch(() => {});
+  const again = () => { if (still) return; vid.currentTime = 0; vid.play().catch(() => {}); };
+  vid.addEventListener("click", again);
+  vid.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); again(); } });
+}
+
+// ---------- map ----------
+const yes = PLACES.filter(p => p.status === "yes" && p.lat != null);
+const map = L.map("map", {zoomControl:true, attributionControl:true, zoomSnap:0.25, zoomAnimation:!still, fadeAnimation:!still, markerZoomAnimation:!still});
+window.__map = map;
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+const home = yes.length ? L.latLngBounds(yes.map(p=>[p.lat,p.lon])).pad(0.06) : null;
+if (home) map.fitBounds(home); else map.setView(DATA.city.center, DATA.city.zoom || 13);
+
+const ol = document.getElementById("lines");
+const LINES = [...ol.querySelectorAll(".line")].map(li => ({li, i:+li.dataset.i, reasons:li.dataset.reasons.split(" "), places:li.dataset.places.split(" ")}));
+let openLine = null;
+const markers = {};
+function placeShown(p){ return LINES.some(l => l.places.includes(p.id) && isShown(l)); }
+function ptIcon(p){
+  const on = openLine && openLine.places.includes(p.id);
+  return L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8],
+    html:`<div class="pt ${on?'on':''} ${placeShown(p)?'':'off'}"><i></i>${on ? `<b>${esc(p.name)}</b>` : ""}</div>`});
+}
+// the others: read and quiet (no reason found) or not checked yet; drawn small so the 17 lead, each readable on tap
+const quiet = PLACES.filter(p => p.status !== "yes" && p.lat != null);
+const fmtDate = d => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}); };
+let quietOn = null;
+const qIcon = p => L.divIcon({className:"", iconSize:[14,14], iconAnchor:[7,7], html:`<div class="q ${p.status==='unverified'?'u':''} ${quietOn===p.id?'on':''}" title="${esc(p.name)}"><i></i></div>`});
+function qPop(p){
+  const head = p.status === "no" ? `Quiet. Its pages were read on ${fmtDate(p.date_read)} and give no reason to talk there.`
+                                 : `Not checked yet. On ${fmtDate(p.date_read)} its pages could not be read, or they disagree.`;
+  // kept short so it fits the phone's map strip; the three answers, the note and the source are one tap away in the list
+  return `<div class="qpop"><b>${esc(p.name)}</b><p class="st">${esc(p.barrio)}</p><p>${head}</p>
+    <a href="#place-${esc(p.id)}" class="qall">The three answers and the source</a></div>`;
+}
+const qMarkers = {};
+quiet.forEach(p => {
+  const m = L.marker([p.lat,p.lon], {icon:qIcon(p), keyboard:true, title:p.name, zIndexOffset:-500});
+  m.bindPopup(() => qPop(p), {autoPanPaddingTopLeft:[64,12], autoPanPaddingBottomRight:[16,28]});
+  m.on("click", e => { if (picking){ m.closePopup(); setPicking(false); addForm(e.latlng.lat, e.latlng.lng); } });
+  m.on("popupopen", () => { quietOn = p.id; m.setIcon(qIcon(p)); });
+  m.on("popupclose", () => { if (quietOn === p.id) quietOn = null; m.setIcon(qIcon(p)); });
+  m.addTo(map); qMarkers[p.id] = m;
+});
+document.addEventListener("click", e => { if (e.target.closest(".qall")){ document.querySelector("#all-places details").open = true; map.closePopup(); } });
+yes.forEach(p => {
+  const m = L.marker([p.lat,p.lon], {icon:ptIcon(p), keyboard:true, title:"A place on this page", riseOnHover:true});
+  m.on("click", e => { if (picking){ setPicking(false); addForm(e.latlng.lat, e.latlng.lng); return; } const l = LINES.find(x => x.places.includes(p.id) && isShown(x)); if (l) toggle(l.i, true); });
+  m.addTo(map); markers[p.id] = m;
+});
+
+function isShown(l){ return l.reasons.some(k => show[k]); }
+function paint(){ yes.forEach(p => markers[p.id].setIcon(ptIcon(p))); }
+function toggle(i, fromMap){
+  const l = LINES.find(x => x.i === i);
+  const opening = !(openLine && openLine.i === i);
+  ol.querySelectorAll(".line.open").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded","false"); });
+  openLine = opening ? l : null;
+  if (opening){
+    l.li.classList.add("open"); l.li.querySelector("button").setAttribute("aria-expanded","true");
+    const pts = l.places.map(id => BYID[id]).filter(p => p.lat != null);
+    if (pts.length === 1) still ? map.setView([pts[0].lat, pts[0].lon], Math.max(map.getZoom(), 15), {animate:false})
+                                : map.flyTo([pts[0].lat, pts[0].lon], Math.max(map.getZoom(), 15), {duration:.7});
+    else if (pts.length) still ? map.fitBounds(L.latLngBounds(pts.map(p=>[p.lat,p.lon])).pad(0.5), {animate:false})
+                               : map.flyToBounds(L.latLngBounds(pts.map(p=>[p.lat,p.lon])).pad(0.5), {duration:.7});
+    if (fromMap) l.li.scrollIntoView({block:"nearest", behavior: still ? "auto" : "smooth"});
+  } else if (home) {
+    still ? map.fitBounds(home, {animate:false}) : map.flyToBounds(home, {duration:.6});
+  }
+  paint();
+}
+ol.addEventListener("click", e => { const b = e.target.closest(".line>button"); if (b) toggle(+b.parentElement.dataset.i, false); });
+function applyFilter(){
+  let n = 0;
+  LINES.forEach(l => { const v = isShown(l); l.li.hidden = !v; if (v) n++; });
+  if (openLine && !isShown(openLine)) toggle(openLine.i, false);
+  document.getElementById("count").textContent = n === LINES.length ? `${n} sentences from ${DATA.counts.yes} places.` : `${n} of ${LINES.length} sentences shown.`;
+  paint();
+}
+document.querySelectorAll(".key").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.k; show[k] = !show[k]; b.setAttribute("aria-pressed", show[k]); applyFilter();
+}));
+document.querySelectorAll('a[href^="#place-"]').forEach(a => a.addEventListener("click", () => { document.querySelector("#all-places details").open = true; }));
+
+// ---------- notes from owners and visitors (kept in this browser only; exported as a file for the map keeper) ----------
+const NKEY = `talkmap-notes-${SLUG}-v1`;
+let NOTES = []; try { NOTES = JSON.parse(localStorage.getItem(NKEY) || "[]"); } catch {}
+const today = () => new Date().toISOString().slice(0,10);
+const FACT = {talk_policy:"Talk rule at the desks", talk_space:"A place to talk (not a booth)", terrace:"Terrace or patio", own_cafe:"Own café",
+              name:"Name", address:"Address", operating:"Open or closed"};
+const placeName = id => (BYID[id] || {}).name || id;
+function okUrl(u){ try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:"; } catch { return false; } }
+const safeLink = u => okUrl(u) ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">their page</a>` : "";
+function saveNotes(){ try { localStorage.setItem(NKEY, JSON.stringify(NOTES)); } catch {} document.getElementById("notesBtn").textContent = `Your notes (${NOTES.length})`; }
+function renderPlaceNotes(){
+  document.querySelectorAll("[data-notes-for]").forEach(el => {
+    const mine = NOTES.filter(n => n.place_id === el.dataset.notesFor);
+    el.innerHTML = mine.map(n => n.kind === "owner"
+      ? `<p><b>The owner says</b> (${esc(n.by.name)}, ${esc(n.by.role)}): ${n.claims.map(c=>esc(FACT[c.claim]).toLowerCase()).join(", ")}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p>`
+      : `<p><b>A visitor says</b>: ${esc(FACT[n.claim])} → ${esc(n.value)}. “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p>`).join("");
+  });
+}
+const dlg = document.getElementById("dlg"), form = document.getElementById("dlgForm");
+function openDialog(html, onSave){
+  form.innerHTML = html + `<p class="err" id="err"></p><div class="row"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button type="submit" class="btn" id="dlgSave">Save note</button></div>`;
+  form.onsubmit = e => { e.preventDefault(); const msg = onSave(new FormData(form)); if (msg){ document.getElementById("err").textContent = msg; return; } dlg.close(); };
+  document.getElementById("dlgCancel").onclick = () => dlg.close();
+  const clearErr = () => { const el = document.getElementById("err"); if (el) el.textContent = ""; };
+  form.oninput = clearErr; form.onchange = clearErr;
+  dlg.showModal();
+}
+const checks = (name, opts) => opts.map(([v,t]) => `<label><input type="checkbox" name="${name}" value="${v}"> ${t}</label>`).join("");
+function ownerForm(id){
+  openDialog(`<h2>I run ${esc(placeName(id))}</h2>
+    <p class="lead">Say what is true now. Your note shows here at once, marked “not checked yet”, until the map keeper reads the page you link.</p>
+    <fieldset><legend>What do you offer now?</legend>${checks("offer",[["talk_policy","Talk rule at the desks"],["talk_space","A place to talk (not a booth)"],["terrace","Terrace or patio"],["own_cafe","Own café"]])}</fieldset>
+    <label>Your rule or the place, in your own words<textarea name="evidence" placeholder="Quiet calls are fine at the desks; long calls go to the patio."></textarea></label>
+    <label>Link to the page that says so (best: your house rules)<input type="url" name="url" placeholder="https://"></label>
+    <label>Your name<input name="name"></label>
+    <label>Your role<input name="role" placeholder="Owner, manager"></label>
+    <label>Email the map keeper may use to confirm (optional, never shown)<input type="text" name="contact"></label>`,
+  fd => {
+    const offer = fd.getAll("offer");
+    if (!offer.length) return "Tick at least one thing you offer.";
+    if (!fd.get("evidence").trim()) return "Write the rule or describe the place.";
+    if (fd.get("url").trim() && !okUrl(fd.get("url").trim())) return "The link should start with https://";
+    if (!fd.get("name").trim() || !fd.get("role").trim()) return "Add your name and role.";
+    NOTES.push({kind:"owner", place_id:id, place_name:placeName(id), claims:offer.map(c=>({claim:c, value:"yes"})),
+      evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"owner_note",
+      by:{name:fd.get("name").trim(), role:fd.get("role").trim(), contact:fd.get("contact").trim()}, date:today()});
+    afterSave();
+  });
+}
+function fixForm(id){
+  openDialog(`<h2>Fix a fact</h2>
+    <p class="lead">${esc(placeName(id))}. A fix needs the page that shows it and the words on that page.</p>
+    <label>Which fact<select name="claim">${Object.entries(FACT).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></label>
+    <label>Is it true now?<select name="value"><option value="yes">Yes</option><option value="no">No</option><option value="other">Other (write it below)</option></select></label>
+    <label>The words on the page (or what the photo shows)<textarea name="evidence"></textarea></label>
+    <label>Link to that page<input type="url" name="url" placeholder="https://"></label>
+    <label>Your name or handle (optional)<input name="name"></label>`,
+  fd => {
+    if (!fd.get("evidence").trim()) return "Copy the words from the page.";
+    if (!okUrl(fd.get("url").trim())) return "Add the link to the page (https://…).";
+    NOTES.push({kind:"fix", place_id:id, place_name:placeName(id), claim:fd.get("claim"), value:fd.get("value"),
+      evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"visitor", by:{name:fd.get("name").trim()}, date:today()});
+    afterSave();
+  });
+}
+function addForm(lat, lon){
+  openDialog(`<h2>Add a place</h2>
+    <p class="lead">A co-working space where you may talk. It shows as a dashed ring until the map keeper checks it.</p>
+    <label>Name<input name="name"></label>
+    <label>Address<input name="address" placeholder="Street, number, postcode"></label>
+    <fieldset><legend>Why you can talk there</legend>${checks("reasons",[["policy",WORD.policy],["cafe",WORD.cafe],["terrace",WORD.terrace]])}</fieldset>
+    <label>The words on its page that show it<textarea name="evidence"></textarea></label>
+    <label>Link to that page<input type="url" name="url" placeholder="https://"></label>
+    <label>Your name or handle (optional)<input name="by"></label>
+    <p class="small">Pin: ${lat.toFixed(5)}, ${lon.toFixed(5)}</p>`,
+  fd => {
+    const reasons = fd.getAll("reasons");
+    if (!fd.get("name").trim()) return "Add the name.";
+    if (!reasons.length) return "Tick at least one reason.";
+    if (!fd.get("evidence").trim()) return "Copy the words from the page.";
+    if (!okUrl(fd.get("url").trim())) return "Add the link to the page (https://…).";
+    const nid = "new-" + fd.get("name").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    NOTES.push({kind:"add", place_id:nid, name:fd.get("name").trim(), address:fd.get("address").trim(), lat:+lat.toFixed(5), lon:+lon.toFixed(5),
+      reasons, evidence:fd.get("evidence").trim(), url:fd.get("url").trim(), source_type:"visitor", by:{name:fd.get("by").trim()}, date:today()});
+    afterSave();
+  });
+}
+function afterSave(){ saveNotes(); renderPlaceNotes(); renderSuggested(); }
+const suggMarkers = {};
+function renderSuggested(){
+  Object.values(suggMarkers).forEach(m => map.removeLayer(m)); for (const k in suggMarkers) delete suggMarkers[k];
+  const adds = NOTES.filter(n => n.kind === "add");
+  adds.forEach(n => {
+    const m = L.marker([n.lat,n.lon], {icon:L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8], html:`<div class="pt sugg"><i></i></div>`}), title:n.name});
+    m.on("click", () => { const c = document.querySelector(`[data-sugg="${CSS.escape(n.place_id)}"]`); if (c) c.scrollIntoView({block:"nearest"}); });
+    m.addTo(map); suggMarkers[n.place_id] = m;
+  });
+  document.getElementById("suggWrap").innerHTML = adds.length ? `<p class="count">Suggested here, not checked yet:</p>` +
+    adds.map(n => `<div class="pnotes" data-sugg="${esc(n.place_id)}"><p><b>${esc(n.name)}</b> (${n.reasons.map(k=>esc(WORD[k])).join(", ")}). “${esc(n.evidence)}”${safeLink(n.url)} <span class="unchecked">Not checked yet</span></p></div>`).join("") : "";
+}
+let picking = false;
+function setPicking(on){ picking = on; document.body.classList.toggle("picking", on); }
+document.getElementById("addBtn").addEventListener("click", () => setPicking(!picking));
+document.getElementById("pickCancel").addEventListener("click", () => setPicking(false));
+map.on("click", e => { if (!picking) return; setPicking(false); addForm(e.latlng.lat, e.latlng.lng); });
+document.getElementById("notesBtn").addEventListener("click", () => {
+  const json = JSON.stringify({format:"talkers-chart-notes", version:1, city:SLUG, exported:today(), notes:NOTES}, null, 1);
+  openDialog(`<h2>Your notes</h2>
+    <p class="lead">They live in this browser only. To get them onto the map, send the file to the map keeper, who checks each link first.</p>
+    ${NOTES.length ? `<ul class="nlist">${NOTES.map((n,i)=>`<li><span>${n.kind==="add" ? "New place: " + esc(n.name) : (n.kind==="owner" ? "Owner note: " : "Fix: ") + esc(n.place_name || "")}</span><button type="button" class="linkbtn" data-del="${i}">Delete</button></li>`).join("")}</ul>` : `<p class="small">No notes yet.</p>`}
+    <textarea id="exportBox" readonly>${esc(json)}</textarea>
+    <div class="row" style="justify-content:flex-start"><button type="button" class="btn ghost" id="copyBtn">Copy</button><button type="button" class="btn ghost" id="dlBtn">Download file</button></div>`,
+  () => null);
+  document.getElementById("dlgSave").textContent = "Done";
+  document.getElementById("dlgCancel").hidden = true;
+  document.getElementById("copyBtn").onclick = async e => {
+    const btn = e.currentTarget, box = document.getElementById("exportBox"); box.select();
+    try { await navigator.clipboard.writeText(box.value); btn.textContent = "Copied"; }
+    catch { btn.textContent = document.execCommand("copy") ? "Copied" : "Select and copy by hand"; }
+  };
+  document.getElementById("dlBtn").onclick = e => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
+    a.download = `talkmap-notes-${SLUG}-${today()}.json`; a.click(); e.currentTarget.textContent = "Downloaded";
+  };
+  form.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    NOTES.splice(+b.dataset.del, 1); afterSave(); dlg.close(); document.getElementById("notesBtn").click();
+  });
+});
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-owner]"); if (o){ ownerForm(o.dataset.owner); return; }
+  const f = e.target.closest("[data-fix]"); if (f){ fixForm(f.dataset.fix); }
+});
+saveNotes(); renderPlaceNotes(); renderSuggested(); applyFilter();
+</script>
+</body>
+</html>

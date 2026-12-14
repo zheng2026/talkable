@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- Study B "Overheard" (2026-12-14). Built by scripts/build_stet.py from mocks/stet_2026-12-14/src/overheard.tpl.html. Do not hand-edit the built file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overheard in Valencia · study B</title>
+<style>__LEAFLET_CSS__</style>
+<style>
+:root{
+  --paper:#f7f0e2; --ink:#1f2430; --soft:#6f6a60; --faint:#b9b2a4; --line:#ddd6c8; --accent:#3a62ab;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+body{display:flex;flex-direction:column}
+#map{height:34vh;flex:none;border-bottom:1px solid var(--line);background:var(--paper)}
+.leaflet-container{background:var(--paper);font-family:var(--sans)}
+.leaflet-tile-pane{filter:grayscale(1) sepia(.22) contrast(.36) brightness(1.34)}
+.leaflet-control-attribution{background:rgba(247,240,226,.8)!important;color:var(--soft)}
+.leaflet-control-attribution a{color:var(--soft)}
+.leaflet-bar a{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.pt{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.pt i{display:block;width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.8;transition:transform .3s}
+.pt.on i{background:var(--accent);opacity:1;transform:scale(1.6)}
+.pt.off i{opacity:.15}
+.pt b{position:absolute;left:18px;top:-3px;white-space:nowrap;font:500 13px/1.2 var(--sans);background:var(--paper);padding:2px 6px;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+#read{flex:1;min-height:0;overflow:auto;padding:18px 20px 40px}
+h1{font:400 26px/1.15 var(--serif);margin:0 0 6px}
+.lede{margin:0 0 14px;color:var(--soft);font-size:15px;max-width:34em}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.key{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 0}
+.key svg{width:22px;height:22px}
+.key[aria-pressed="false"]{color:var(--faint)}
+.key:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#lines{list-style:none;margin:0;padding:0}
+.line{border-bottom:1px solid var(--line)}
+.line[hidden]{display:none}
+.line>button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;width:100%;padding:16px 0 14px}
+.line>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.line .gl{color:var(--soft);padding-top:3px}
+.line .gl svg{width:24px;height:24px;display:block;margin-bottom:2px}
+blockquote{margin:0;font:italic 400 21px/1.36 var(--serif)}
+.gloss{color:var(--soft);font-size:14px;margin-top:4px}
+.gloss .tr{color:var(--faint)}
+.who{display:none;padding:0 0 16px 38px}
+.line.open .who{display:block}
+.line.open blockquote{color:var(--accent)}
+.who .name{font:400 19px/1.25 var(--serif);margin:0}
+.who .where{color:var(--soft);font-size:14px;margin:0 0 6px}
+.who a{color:var(--ink);font-size:14px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.who .note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.also{font-size:14px;color:var(--soft);margin:0 0 8px}
+.who .name+.where{margin-bottom:2px}
+.who .note+.name{margin-top:12px}
+.edge{color:var(--soft);font-size:14px;margin:22px 0 0;max-width:34em}
+.count{color:var(--soft);font-size:13px;margin:10px 0 0}
+@media (min-width:760px){
+  body{display:grid;grid-template-columns:minmax(380px,480px) 1fr;grid-template-rows:100vh}
+  #map{height:100vh;order:2;border-bottom:0;border-left:1px solid var(--line)}
+  #read{order:1;padding:32px 32px 60px}
+  h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+__GLYPHS__
+<div id="map" aria-label="Map of Valencia"></div>
+<main id="read">
+  <h1>Overheard in Valencia</h1>
+  <p class="lede">Sentences from the co-working spaces' own pages. Each one is a reason you may talk out loud there. Tap one to see who said it. The grey lines under them are rough English translations.</p>
+  <div class="keys" role="group" aria-label="Show sentences by reason">
+    <button class="key" data-k="policy" aria-pressed="true"><svg aria-hidden="true"><use href="#g-policy"/></svg>Calls are fine</button>
+    <button class="key" data-k="cafe" aria-pressed="true"><svg aria-hidden="true"><use href="#g-cafe"/></svg>Own café</button>
+    <button class="key" data-k="terrace" aria-pressed="true"><svg aria-hidden="true"><use href="#g-terrace"/></svg>Terrace</button>
+  </div>
+  <ol id="lines"></ol>
+  <p class="count" id="count"></p>
+  <p class="edge" id="edge"></p>
+</main>
+
+<script>__LEAFLET_JS__</script>
+<script>
+"use strict";
+const PLACES = __DATA__;
+const WORD = {policy:"Calls are fine", cafe:"Own café", terrace:"Terrace"};
+const show = {policy:true, cafe:true, terrace:true};
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch { return ""; } };
+const date = d => { const [y,m,dd] = d.split("-"); return `${+dd} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]} ${y}`; };
+const g = k => `<svg aria-hidden="true"><use href="#g-${k}"/></svg>`;
+
+const yes = PLACES.filter(p => p.status === "yes");
+const quiet = PLACES.filter(p => p.status !== "yes");
+// one line per sentence; a sentence several places share (the Vortex house rule) is one line that names them all
+const RANK = {policy:0, cafe:1, terrace:2};
+const LINES = [];
+yes.forEach(p => p.says.forEach(s => {
+  const same = LINES.find(l => l.s.quote === s.quote);
+  if (same) same.who.push(p); else LINES.push({s, who:[p], i:0});
+}));
+LINES.sort((a,b) => (RANK[a.s.reasons[0]] - RANK[b.s.reasons[0]]) || (a.s.quote.length - b.s.quote.length) || a.who[0].name.localeCompare(b.who[0].name));
+LINES.forEach((l,i) => l.i = i);
+
+const map = L.map("map", {zoomControl:true, attributionControl:true, zoomSnap:0.25});
+window.__map = map;
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+const home = L.latLngBounds(yes.map(p=>[p.lat,p.lon])).pad(0.06);
+map.fitBounds(home);
+
+let openLine = null;
+const markers = {};
+function ptIcon(p){
+  const on = openLine && openLine.who.includes(p);
+  const off = !p.says.some(s => s.reasons.some(k => show[k]));
+  return L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8],
+    html:`<div class="pt ${on?'on':''} ${off?'off':''}"><i></i>${on ? `<b>${esc(p.name)}</b>` : ""}</div>`});
+}
+yes.forEach(p => {
+  const m = L.marker([p.lat,p.lon], {icon:ptIcon(p), keyboard:true, title:"A place on this page", riseOnHover:true});
+  m.on("click", () => { const l = LINES.find(x => x.who.includes(p) && isShown(x)); if (l) toggle(l.i, true); });
+  m.addTo(map); markers[p.id] = m;
+});
+
+const ol = document.getElementById("lines");
+ol.innerHTML = LINES.map(l => {
+  const s = l.s;
+  return `<li class="line" data-i="${l.i}"><button aria-expanded="false">
+      <span class="gl">${s.reasons.map(g).join("")}</span>
+      <span><blockquote lang="${s.gloss ? 'es' : 'en'}">“${esc(s.quote)}”</blockquote>
+      ${s.gloss ? `<div class="gloss">${esc(s.gloss)}</div>` : ""}</span></button>
+    <div class="who">${l.who.length > 1 ? `<p class="also">Said by ${l.who.length} places: one house rule for the brand.</p>` : ""}${l.who.map(p => `
+      <p class="name">${esc(p.name)}</p><p class="where">${esc(p.barrio)} · ${s.reasons.map(k=>WORD[k]).join(", ")}</p>
+      ${p.note ? `<p class="note">Worth knowing: ${esc(p.note)}</p>` : ""}`).join("")}
+      <p><a href="${esc(s.url)}" target="_blank" rel="noopener">Read it on their page, ${esc(host(s.url))} (read ${date(l.who[0].read)}) ↗</a></p></div></li>`;
+}).join("");
+const nNo = quiet.filter(p=>p.status==="no").length, nUn = quiet.filter(p=>p.status==="unverified").length;
+document.getElementById("edge").textContent =
+  `${PLACES.length} places were read in all. These ${yes.length} gave a reason in their own words. ${nNo} gave none, and ${nUn} could not be checked; they stay off this page.`;
+
+function isShown(l){ return l.s.reasons.some(k => show[k]); }
+function paint(){
+  yes.forEach(p => markers[p.id].setIcon(ptIcon(p)));
+}
+function toggle(i, fromMap){
+  const l = LINES[i], li = ol.querySelector(`[data-i="${i}"]`);
+  const opening = !(openLine && openLine.i === i);
+  ol.querySelectorAll(".line.open").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded","false"); });
+  openLine = opening ? l : null;
+  if (opening){
+    li.classList.add("open"); li.querySelector("button").setAttribute("aria-expanded","true");
+    if (l.who.length === 1) map.flyTo([l.who[0].lat, l.who[0].lon], Math.max(map.getZoom(), 15), {duration:.7});
+    else map.flyToBounds(L.latLngBounds(l.who.map(p=>[p.lat,p.lon])).pad(0.5), {duration:.7});
+    if (fromMap) li.scrollIntoView({block:"nearest", behavior:"smooth"});
+  } else {
+    map.flyToBounds(home, {duration:.6});
+  }
+  paint();
+}
+ol.addEventListener("click", e => { const b = e.target.closest(".line>button"); if (b) toggle(+b.parentElement.dataset.i, false); });
+function applyFilter(){
+  let n = 0;
+  LINES.forEach(l => { const v = isShown(l); ol.querySelector(`[data-i="${l.i}"]`).hidden = !v; if (v) n++; });
+  if (openLine && !isShown(openLine)) toggle(openLine.i, false);
+  document.getElementById("count").textContent = n === LINES.length ? `${n} sentences from ${yes.length} places.` : `${n} of ${LINES.length} sentences shown.`;
+  paint();
+}
+document.querySelectorAll(".key").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.k; show[k] = !show[k]; b.setAttribute("aria-pressed", show[k]); applyFilter();
+}));
+applyFilter();
+</script>
+</body>
+</html>

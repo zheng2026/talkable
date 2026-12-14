@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "city": "Valencia",
+ "country": "ES",
+ "center": [
+  39.4699,
+  -0.3763
+ ],
+ "zoom": 13,
+ "bbox": [
+  39.4,
+  -0.45,
+  39.53,
+  -0.29
+ ],
+ "languages": [
+  "es",
+  "en"
+ ],
+ "boundary_note": "Municipality of València only (its 19 districts, from Ciutat Vella to Poblats Marítims). Paterna, Alboraia, Burjassot, Mislata and other towns of the metro area are left out. Laptop-friendly cafés that do not sell co-working are left out.",
+ "updated": "2026-11-10",
+ "maintainers": [
+  "Jade"
+ ],
+ "contact": {
+  "name": "Jade",
+  "email": "jadewzheng@proton.me",
+  "web3forms_key": "8c85ee6a-f27f-4b68-adf6-db28f2466af7",
+  "web3forms_note": "Key of the form 'Longcut feedback' (Web3Forms account jadewzheng@proton.me), reused 2026-12-14; public by design: it only lets a page send to that inbox. A key of its own can replace it here."
+ },
+ "look": {
+  "title": "Out Loud",
+  "tagline": "Some of us work by talking.",
+  "lede": "A map of places in Valencia where you can talk to your AI agents without having to hide in a phone booth.",
+  "list_label": "Overheard in Valencia",
+  "paper": "#fcf8ee",
+  "ink": "#1d2a24",
+  "accent": "#b8432a",
+  "map_tone": "soft",
+  "tones": {
+   "think": {
+    "word": "Think out loud",
+    "color": "#2d5b45"
+   },
+   "keep": {
+    "word": "Keep it down",
+    "color": "#e2b93b"
+   },
+   "outside": {
+    "word": "Take it outside",
+    "color": "#c4522b"
+   },
+   "unconfirmed": {
+    "word": "Unconfirmed",
+    "color": "#6f6f6b"
+   }
+  },
+  "media": {
+   "video": "media/valencia-12s_muted.mp4",
+   "poster": "media/valencia-12s_end.jpg",
+   "poster_small": "media/valencia-12s_end_small.jpg",
+   "alt": "A painted Valencia morning: a woman on a call at a café table, a man with a laptop on a park bench, a woman working in a glass-roofed studio. Walkers and a cyclist cross the far bridge.",
+   "credit": "Film: Jade × Stet Studio"
+  }
+ }
+}
