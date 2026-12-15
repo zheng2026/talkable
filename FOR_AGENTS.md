@@ -7,7 +7,7 @@ This project maps co-working spaces where you may talk out loud while you work (
 - **The plain files** (best): `cities/<city>/places.json` (every space, four claims each), `cities/<city>/reasons.json`
   (optional: the check of the three reasons, with a quote per yes), `cities/<city>/config.json` (where the city is, its look).
   Field rules: `cities/SCHEMA.md`.
-- **Inside a built page** (`mocks/stet_2026-12-14/<city>/index.html` or `preview.html`):
+- **Inside a built page** (`build/<city>/index.html` or `preview.html`):
   - `<script type="application/json" id="city-data">`: the whole dataset of the page. The id `city-data` is unique in the page and this opening tag appears exactly once in its text, so the first text match of the tag up to the next `</script>` is the data, format `talk-map-city/1`, with a
     `for_agents` field that repeats the meaning of every field.
   - `<section id="all-places">`: every place as plain HTML, readable without running any script. Each is
@@ -31,7 +31,7 @@ This project maps co-working spaces where you may talk out loud while you work (
 ## Check that a page and its files agree
 
 ```
-python3 scripts/read_city_page.py mocks/stet_2026-12-14/valencia/index.html cities/valencia
+python3 scripts/read_city_page.py build/valencia/index.html cities/valencia
 ```
 
 It reads the page as text (no browser), counts places and reasons from the JSON block and from the HTML list, and compares both

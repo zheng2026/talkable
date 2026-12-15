@@ -204,7 +204,7 @@ A city built from the claims of `places.json` (no `reasons.json`) has no voice f
 ### `look.banner` and the drawn banner (added 2026-12-14 21:24)
 
 A city with no picture or film (`look.media` missing) gets a banner the page draws itself: a café, a bench under a tree and a
-glass studio, coloured only by the city's own `paper`, `ink`, `accent` and four type colours (`mocks/stet_2026-12-14/src/banner.svg.html`).
+glass studio, coloured only by the city's own `paper`, `ink`, `accent` and four type colours (`site-src/banner.svg.html`).
 `"banner": "none"` leaves it out. A city with its own picture shows its picture instead.
 
 ## `prices.json` (optional; added 2026-12-14 21:46)

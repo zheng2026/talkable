@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read a built city page the way an agent without a browser would, and compare it with the city folder. Python 3 stdlib only.
 
-  python3 scripts/read_city_page.py mocks/stet_2026-12-14/valencia/index.html cities/valencia
+  python3 scripts/read_city_page.py build/valencia/index.html cities/valencia
 
 It reads the page three ways, without running any script: (0) plain text: the first match of the literal opening tag up to
 </script> must parse as JSON, (1) the JSON block <script type="application/json" id="city-data">,

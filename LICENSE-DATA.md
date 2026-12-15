@@ -22,7 +22,7 @@ The code (scripts, page templates) is under the MIT licence in `LICENSE`.
 - **The spaces' own words.** Each claim quotes a few words from a co-working space's own page, with a link to it. Those words
   belong to the space; they are quoted here as evidence. The licence covers this compilation, not their text.
 - **OpenStreetMap** map tiles and data: © OpenStreetMap contributors, under the ODbL (https://www.openstreetmap.org/copyright).
-- **Leaflet** (`mocks/stet_2026-12-14/src/vendor/`): BSD-2-Clause, © its authors.
-- **Fonts** Source Serif 4 and DM Sans (`mocks/stet_2026-12-14/src/fonts/`): SIL Open Font License 1.1, licences beside them.
+- **Leaflet** (`site-src/vendor/`): BSD-2-Clause, © its authors.
+- **Fonts** Source Serif 4 and DM Sans (`site-src/fonts/`): SIL Open Font License 1.1, licences beside them.
 - **City artwork.** A city's own picture or film (for Valencia, the maintainer's painted film) is not in this repository and
   is not licensed by it.

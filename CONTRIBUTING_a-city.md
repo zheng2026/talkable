@@ -44,11 +44,12 @@ The record is defined in [`cities/SCHEMA.md`](cities/SCHEMA.md). A complete exam
    ```
    Python 3, no packages. It prints one line per problem. Warnings (unknown claims, missing coordinates) do not fail it.
 
-8. **Look at it.** Build the map pages with your city's data and open one:
+8. **Look at it.** Build your city's page and open it in a browser:
    ```bash
-   python3 scripts/build_mocks.py --city <your-city>
+   python3 scripts/build_city_page.py <your-city>
+   python3 scripts/read_city_page.py build/<your-city>/index.html cities/<your-city>   # last line: MATCH
    ```
-   The files land in `mocks/` under the same names as always (`proto-a-nomad.html` …), so this **overwrites the Valencia build**. Each is a single self-contained HTML file. Look, then restore with `python3 scripts/build_mocks.py`, and leave `mocks/` out of your pull request.
+   The page lands in `build/<your-city>/` (`index.html`, plus `preview.html` as one self-contained file). Nothing else is overwritten.
 
 9. **Send it.** One pull request with only your `cities/<your-city>/` folder. In the description: how many places, how many claims are `yes` / `no` / `unknown`, the date you read the pages, and any space you could not confirm is open.
 
@@ -58,22 +59,19 @@ The record is defined in [`cities/SCHEMA.md`](cities/SCHEMA.md). A complete exam
 - `country` is the ISO 3166-1 alpha-2 code (`ES`, `PT`, `US`).
 - Do not contact the spaces. No emails, no forms. Questions for a human go in the pull-request description.
 - Quote in the original language, under 25 words per quote. Record `date_read` as the day you opened the page.
-- Do not edit `scripts/`, `mocks/src/` or another city's folder in a city pull request.
+- Do not edit `scripts/`, `site-src/` or another city's folder in a city pull request.
 - Run step 7 and paste its last two lines into the pull-request description.
 
-## Not decided yet
+## Licences
 
-The licence for the data and the code, and the public home of this project, are the maintainer's open decisions. Until they are settled there is no public repository to send a pull request to.
+Code is MIT ([LICENSE](LICENSE)); data, including your city folder, is CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)). By sending a
+city you agree it is published under CC BY 4.0. Pull requests go to https://github.com/zheng2026/talkable.
 
-## Notes from owners and visitors (added 2026-12-07)
+## Notes from owners and visitors
 
-The treasure map (`mocks/treasure_2026-12-07/opus.html`) lets anyone leave a note without an account:
-
-- **"I run this space"** (in a place's popup): an owner or manager says what they offer now (talk rule at the desks, a place to talk that is not a booth, terrace, café), in their own words, with a link to their house rules.
-- **"Fix a fact"** (in a place's popup): a visitor says a fact changed, with the page and the words on it. A link is required.
-- **"+ Add a place"** (top bar): tap the map where it is, give the name, the reasons, the page and its words. It shows as a dashed "?".
-
-Notes show on the map at once, always marked "not checked yet", and are kept in that browser only. Nothing is sent anywhere: "Your notes" gives a file to download or copy, which the person sends to the map keeper. The keeper runs
+The city page has **I run this space** and **Fix a fact** on every place: an owner or a visitor says what changed, with a link
+to the page that shows it. With a `contact` block in `config.json` the note is sent to the city's keeper (Web3Forms); a note
+saved as a file can be checked with:
 
 ```bash
 python3 scripts/check_notes.py talkers-chart-notes-YYYY-MM-DD.json cities/<city>
@@ -92,7 +90,7 @@ proof commands:
 ```bash
 python3 scripts/validate_city.py cities/<your-city>
 python3 scripts/build_city_page.py <your-city>
-python3 scripts/read_city_page.py mocks/stet_2026-12-14/<your-city>/index.html cities/<your-city>
+python3 scripts/read_city_page.py build/<your-city>/index.html cities/<your-city>
 ```
 
 How agents read the map: `FOR_AGENTS.md`. A test city with invented places and no media: `cities/_fixture-no-media/`.

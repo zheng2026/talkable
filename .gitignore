@@ -104,3 +104,7 @@ target/
 /site/
 /.vercel_keep_tmp/
 .vercel/
+
+# built city pages (python3 scripts/build_city_page.py <city>)
+/build/
+site/

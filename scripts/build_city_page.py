@@ -10,7 +10,7 @@ Reads only the city folder:
   cities/<city>/reasons.json   optional: a check of the three reasons with a quote per yes (cities/SCHEMA.md, "reasons.json").
                                Without it the page reads the claims talk_policy, own_cafe and terrace from places.json.
   cities/<city>/media/...      optional: the files named in look.media
-and the page template mocks/stet_2026-12-14/src/outloud.tpl.html (+ fonts/, vendor/leaflet.*). A new city never edits these.
+and the page template site-src/outloud.tpl.html (+ fonts/, vendor/leaflet.*). A new city never edits these.
 
 Each place gets one "tone", worked out from its claims only (cities/SCHEMA.md, "Tones"):
   think        a talk rule at the desks (policy yes) whose quote sets no voice limit
@@ -19,7 +19,7 @@ Each place gets one "tone", worked out from its claims only (cities/SCHEMA.md, "
   unconfirmed  status unverified (pages unreadable or in disagreement)
   quiet        status no (pages read, no reason): a faint dot, not in the numbered list
 
-Writes mocks/stet_2026-12-14/<city>/
+Writes build/<city>/
   index.html     for a real browser; the video and poster named in look.media are copied beside it
   preview.html   one self-contained file for a one-file preview pane: the poster still is inlined, no video
 Never hand-edit the built files; change the city folder or the template and rebuild.
@@ -27,11 +27,11 @@ Never hand-edit the built files; change the city folder or the template and rebu
 import base64, datetime, html, json, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "mocks/stet_2026-12-14/src"
+SRC = ROOT / "site-src"
 E = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
 # options (2026-12-14, for the website build in scripts/build_site.py):
-#   --out DIR         write the pages to DIR instead of mocks/stet_2026-12-14/<city>/
+#   --out DIR         write the pages to DIR instead of build/<city>/
 #   --data-link REL   relative link from the page to the city's data files (default ../../../cities/<city>)
 #   --no-media        leave the city's picture or film out (the page draws its banner)
 #   --index-only      write only index.html (no one-file preview)
@@ -333,7 +333,7 @@ cssvars = (f'--paper:{hexok(look.get("paper"), "#fcf8ee")};--ink:{hexok(look.get
            + f'--tiles:{MAP_TONE.get(look.get("map_tone"), MAP_TONE["soft"])};')
 
 media = {} if OPT_NOMEDIA else (look.get("media") or {})
-OUT = pathlib.Path(OPT_OUT).resolve() if OPT_OUT else ROOT / "mocks/stet_2026-12-14" / slug
+OUT = pathlib.Path(OPT_OUT).resolve() if OPT_OUT else ROOT / "build" / slug
 OUT.mkdir(parents=True, exist_ok=True)
 DRAWN = (SRC / "banner.svg.html").read_text()
 def scene(preview):

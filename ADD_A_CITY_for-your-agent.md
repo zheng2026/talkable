@@ -69,18 +69,18 @@ it has its own café (`cafe`), or it has a terrace or patio members can use (`te
    ```
    python3 scripts/build_city_page.py <city>
    ```
-   It writes `mocks/stet_2026-12-14/<city>/index.html` (for a browser; media copied beside it) and `preview.html` (one file).
+   It writes `build/<city>/index.html` (for a browser; media copied beside it) and `preview.html` (one file).
 
 8. **Prove it without a browser.** This reads the built page the way an agent would and compares it with your files:
    ```
-   python3 scripts/read_city_page.py mocks/stet_2026-12-14/<city>/index.html cities/<city>
+   python3 scripts/read_city_page.py build/<city>/index.html cities/<city>
    ```
    It must end with `MATCH`.
 
 9. **Prove it with pictures.** Two stills, then open them and look (empty map, missing places or broken text mean a fix):
    ```
-   node "<path to>/cdp_shot.mjs" view "file://$PWD/mocks/stet_2026-12-14/<city>/index.html" /tmp/<city>_390.png 390 844
-   node "<path to>/cdp_shot.mjs" view "file://$PWD/mocks/stet_2026-12-14/<city>/index.html" /tmp/<city>_1280.png 1280 900
+   node "<path to>/cdp_shot.mjs" view "file://$PWD/build/<city>/index.html" /tmp/<city>_390.png 390 844
+   node "<path to>/cdp_shot.mjs" view "file://$PWD/build/<city>/index.html" /tmp/<city>_1280.png 1280 900
    ```
    `cdp_shot.mjs` is a small screenshot tool the maintainer keeps outside this project. If you do not have it, any headless browser screenshot at those two
    sizes will do, for example `chrome --headless --screenshot=/tmp/x.png --window-size=1280,900 file://…`. The map tiles come
